@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: weekly-self-evaluation.html
+title: Weekly Self-Evaluation
+heroTitle: Weekly self-evaluation
+heroLead: 'A few honest minutes at the end of each week. Rate yourself skill by skill and see where to focus next. <span lang="tr" class="tr-line">Haftalık öz değerlendirme: dürüst ol, bu değerlendirme senin gelişimin için!</span>'
+---
+{%- from "partials/icons.njk" import icon -%}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="app-frame">
+      <div class="app-frame-bar">
+        <span class="dotrow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Self-evaluation form</span>
+        <a href="{{ unit.apps.selfEvaluation }}" target="_blank" rel="noopener">Open in a new tab {{ icon('external', 15) }}</a>
+      </div>
+      <iframe src="{{ unit.apps.selfEvaluation }}" title="Weekly self-evaluation form" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid-3">
+    <a class="card card-white" href="how-to-study.html">
+      <span class="ic-tile peri">{{ icon('slides', 22) }}</span>
+      <h2 class="h3">Work on a weak skill</h2>
+      <p>Open the How to Study guide for the skill you rated lowest.</p>
+      <span class="card-link">How to Study {{ icon('arrow', 18) }}</span>
+    </a>
+    <a class="card card-white" href="ai-sasu-coach.html">
+      <span class="ic-tile">{{ icon('bot', 22) }}</span>
+      <h2 class="h3">Practise with AI</h2>
+      <p>Ask the AI Coach for exercises on what you found difficult this week.</p>
+      <span class="card-link">AI SASU Coach {{ icon('arrow', 18) }}</span>
+    </a>
+    <a class="card card-red" href="appointments.html">
+      <span class="ic-tile">{{ icon('calendar', 22) }}</span>
+      <h2 class="h3">Talk it through</h2>
+      <p>If the same skill keeps coming up, book a one-to-one session.</p>
+      <span class="card-link">Book a session {{ icon('arrow', 18) }}</span>
+    </a>
+  </div>
+</section>

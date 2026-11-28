@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: appointments.html
+title: Appointments
+heroTitle: Book a one-to-one session
+heroLead: Choose a free time slot with a SASU advisor for a specific academic challenge you are facing. Sessions are 20 minutes, in our office in B Block.
+---
+{%- from "partials/icons.njk" import icon -%}
+{% set heroAside %}
+<dl class="facts">
+  <div><dt>{{ icon('clock', 18) }} Length</dt><dd>20 minutes</dd></div>
+  <div><dt>{{ icon('pin', 18) }} Where</dt><dd>Office {{ site.contact.office }}</dd></div>
+  <div><dt>{{ icon('target', 18) }} Bring</dt><dd>The skill you need help with</dd></div>
+</dl>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="app-frame">
+      <div class="app-frame-bar">
+        <span class="dotrow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Booking calendar</span>
+        <a href="{{ unit.apps.appointments }}" target="_blank" rel="noopener">Open in a new tab {{ icon('external', 15) }}</a>
+      </div>
+      <iframe src="{{ unit.apps.appointments }}" title="SASU booking calendar" loading="lazy" allow="clipboard-write"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid-2 rules-grid">
+    <div class="section-head">
+      <p class="eyebrow">Before you book</p>
+      <h2 class="h2">How appointments work</h2>
+      <p class="lead">One-to-one support is for a specific academic challenge. Please choose your time carefully.</p>
+    </div>
+    <div>
+      <ol class="rules">
+        {%- for r in unit.appointmentRules %}<li>{{ r }}</li>{% endfor %}
+      </ol>
+      <p class="notice warn" style="margin-top:20px">{{ icon('info', 20) }}<span>{{ unit.notice }}</span></p>
+    </div>
+  </div>
+</section>

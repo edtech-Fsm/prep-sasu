@@ -1,0 +1,269 @@
+---
+layout: layouts/base.njk
+permalink: summer-toolkit.html
+title: Summer Toolkit
+heroTitle: Summer Toolkit 2026
+heroLead: An interactive 8–10 week guide for FSMVU prep students who want to make the most of their summer. Choose your profile and the toolkit loads the right plan for you.
+scripts: [toolkit.js]
+bodyClass: toolkit
+---
+{%- from "partials/icons.njk" import icon, skillIcon -%}
+{%- set T = toolkit -%}
+{% set heroAside %}
+<div class="card card-white aside-card">
+  <p class="eyebrow">How to use it</p>
+  <ul class="ticks">
+    <li>Pick the profile that fits you, then open your plan.</li>
+    <li>Follow the weekly plan; each week has focus topics and an expected outcome.</li>
+    <li>Use the strategy cards and visit the resources regularly.</li>
+    <li>Tick off weeks as you finish them. Progress is saved on this device.</li>
+  </ul>
+</div>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+{%- macro weekList(weeks, group) -%}
+<div class="progress-box" data-progress="{{ group }}">
+  <div class="progress-head"><b><span data-done>0</span> of {{ weeks | length }} weeks complete</b><span class="muted small">Saved on this device</span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ weeks | length }}" aria-valuenow="0" aria-label="Weeks complete"><span></span></div>
+  <div class="feedback" data-feedback aria-live="polite"></div>
+</div>
+<ol class="weeks">
+  {%- for w in weeks %}
+  <li class="week">
+    <label>
+      <input type="checkbox" data-group="{{ group }}" data-week="{{ loop.index }}">
+      <span class="week-n">Week {{ loop.index }}</span>
+      <span class="week-focus">{{ w[0] }}</span>
+      <span class="week-goal">{{ icon('target', 16) }} {{ w[1] }}</span>
+      <span class="week-check" aria-hidden="true">{{ icon('check', 16) }}</span>
+    </label>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endmacro -%}
+
+{%- macro skillCards(skills) -%}
+<div class="grid grid-3">
+  {%- for s in skills %}
+  <article class="card card-white">
+    <div class="skill-top"><span class="ic-tile peri" aria-hidden="true" style="font-size:22px">{{ s.icon }}</span><h4 class="h3">{{ s.name }}</h4></div>
+    <p>{{ s.strat }}</p>
+    {%- if s.res and s.res.length %}<p class="muted small"><b>Resources:</b> {{ s.res | join(' · ') }}</p>{% endif %}
+  </article>
+  {%- endfor %}
+</div>
+{%- endmacro -%}
+
+{%- macro resources(list) -%}
+<ul class="res-grid">
+  {%- for r in list %}
+  <li>
+    {%- if r.url %}<a class="file" href="{{ r.url }}" target="_blank" rel="noopener">{% else %}<div class="file">{% endif %}
+      <span class="ic-tile">{{ icon('globe' if r.url else 'book', 18) }}</span>
+      <span class="file-main"><span class="file-title">{{ r.name }}</span><span class="file-meta">{{ r.purpose }}</span></span>
+      {%- if r.url %}<span class="go">{{ icon('arrow-up-right', 18) }}</span></a>{% else %}</div>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro -%}
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="h2" style="margin-bottom:20px">Who is this toolkit for?</h2>
+    <div class="profiles" role="tablist" aria-label="Choose your profile">
+      <button class="profile" type="button" role="tab" id="pick-g1" aria-controls="group1" aria-selected="false" data-profile="g1">
+        <span class="profile-n">1</span>
+        <span class="profile-title">Repeating prep year</span>
+        <span class="profile-text">Preparing for the FSMEPT exam or retaking prep, and need to close learning gaps.</span>
+        <span class="card-link">Open my plan {{ icon('arrow', 18) }}</span>
+      </button>
+      <button class="profile" type="button" role="tab" id="pick-g2" aria-controls="group2" aria-selected="false" data-profile="g2">
+        <span class="profile-n">2</span>
+        <span class="profile-title">Moving to faculty</span>
+        <span class="profile-text">Passed prep, now preparing for English-medium faculty courses and academic life.</span>
+        <span class="card-link">Open my plan {{ icon('arrow', 18) }}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight plan" id="group1" role="tabpanel" aria-labelledby="pick-g1" data-plan="g1">
+  <div class="wrap">
+    <div class="plan-head">
+      <p class="eyebrow">Group 1 · Repeating prep (FSMEPT)</p>
+      <h2 class="h2">Your biggest opportunity</h2>
+      <p class="lead">The summer term may look challenging, but it is actually your biggest opportunity: fewer students, focused study, faster progress. This plan gets you ready for the FSMEPT exam and the autumn term.</p>
+      <p class="notice">{{ icon('info', 20) }}<span>The FSMEPT exam is at <strong>B2 (Upper-Intermediate)</strong> level. Practice sets are on the <a href="fsmept-sample.html">FSMEPT Sample</a> page.</span></p>
+    </div>
+
+    <details class="acc" open>
+      <summary>{{ icon('flag', 20) }} Do this first: diagnostic</summary>
+      <div class="acc-body">
+        <p>Based on your level (A2 Pre-Intermediate, B1 Intermediate, B2 Upper-Intermediate):</p>
+        <ul>
+          <li>List the units and exams you passed and the ones you failed.</li>
+          <li>Identify your 2–3 weakest skills (grammar, reading, writing, listening, speaking).</li>
+          <li>Rate your estimated level for each skill: Beginner / Intermediate / Good.</li>
+          <li>Use this assessment to prioritise topics in the weekly plan below.</li>
+        </ul>
+        <p>Check your current level with the <a href="https://www.englishscore.com/" target="_blank" rel="noopener">BBC EnglishScore app</a>.</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('clock', 20) }} Suggested daily routine (about 2.5 hours)</summary>
+      <div class="acc-body">
+        <p>On busy days, stick to the core blocks only.</p>
+        <ol class="routine">
+          <li><b>Morning · 30–45 min</b><span>Vocabulary + grammar exercises</span></li>
+          <li><b>Afternoon · 45–60 min</b><span>Reading or writing practice</span></li>
+          <li><b>Evening · 20–30 min</b><span>Listening (series/podcast) + shadowing</span></li>
+          <li><b>Before bed · 10 min</b><span>Review the new words from today</span></li>
+        </ol>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('target', 20) }} Skill-by-skill strategies</summary>
+      <div class="acc-body">{{ skillCards(T.G1_SKILLS) }}</div>
+    </details>
+    <details class="acc" open>
+      <summary>{{ icon('calendar', 20) }} 8–10 week study plan: track your progress</summary>
+      <div class="acc-body">{{ weekList(T.G1_WEEKS, 'g1') }}</div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('book', 20) }} Recommended resources</summary>
+      <div class="acc-body">
+        {{ resources(T.G1_RESOURCES) }}
+        <p class="muted small">More from SASU: <a href="how-to-study.html">How to Study guides</a> · <a href="ai-sasu-coach.html">AI SASU Coach</a> · <a href="https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi---Sinavlar--Muafiyet-Kosullari-" target="_blank" rel="noopener">External exemption exam info</a></p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('check', 20) }} Weekly self-check</summary>
+      <div class="acc-body">
+        <p>Ask yourself these questions at the end of each week:</p>
+        <ul class="checklist">
+          {%- for q in T.G1_CHECK %}
+          <li><label><input type="checkbox" data-key="g1Check" data-idx="{{ loop.index0 }}"><span>{{ q }}</span></label></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section-tight plan" id="group2" role="tabpanel" aria-labelledby="pick-g2" data-plan="g2">
+  <div class="wrap">
+    <div class="plan-head">
+      <p class="eyebrow">Group 2 · Moving to faculty</p>
+      <h2 class="h2">Congratulations — now the real work starts</h2>
+      <p class="lead">At the faculty, English is not just one course: textbooks, articles, presentations and project reports will all be in English. This plan gets you ready for academic English.</p>
+    </div>
+    <div class="card card-white goals">
+      <h3>Summer term goals</h3>
+      <ul class="ticks">
+        <li>Increase your academic reading speed and comprehension.</li>
+        <li>Learn academic writing patterns (essays, reports, analyses).</li>
+        <li>Get comfortable with presentations and discussion in English.</li>
+        <li>Build the subject-specific vocabulary you will need at the faculty.</li>
+      </ul>
+    </div>
+    <details class="acc" open>
+      <summary>{{ icon('calendar', 20) }} 8–10 week academic preparation plan</summary>
+      <div class="acc-body">{{ weekList(T.G2_WEEKS, 'g2') }}</div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('target', 20) }} Academic skill strategies</summary>
+      <div class="acc-body">{{ skillCards(T.G2_SKILLS) }}</div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('sparkle', 20) }} Academic vocabulary (AWL) strategy</summary>
+      <div class="acc-body">
+        <p>The Academic Word List (AWL) contains 570 word families most frequently found in academic texts. A systematic approach:</p>
+        <ol class="routine numbered">
+          <li><span>Start with AWL Sublist 1 (the most common word families).</span></li>
+          <li><span>Learn each word in context: not just the translation, but how it is used in a sentence.</span></li>
+          <li><span>Make flashcards: the English word on the front, definition + example sentence on the back.</span></li>
+          <li><span>Review at least once a week (spaced repetition).</span></li>
+          <li><span>Highlight AWL words in the texts you read.</span></li>
+        </ol>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('book', 20) }} Recommended academic resources</summary>
+      <div class="acc-body">
+        {{ resources(T.G2_RESOURCES) }}
+        <p class="muted small">More from SASU: <a href="how-to-study.html">How to Study guides</a> · <a href="ai-sasu-coach.html">AI SASU Coach</a></p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>{{ icon('check', 20) }} Self-assessment: am I ready?</summary>
+      <div class="acc-body">
+        <p>Answer honestly. Your answers stay on this device.</p>
+        <div class="progress-box" data-yn-progress>
+          <div class="progress-head"><b><span data-done>0</span> of {{ T.G2_YN | length }} ready</b><span class="muted small">Be honest, that is how you improve</span></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ T.G2_YN | length }}" aria-valuenow="0" aria-label="Ready"><span></span></div>
+          <div class="feedback" data-feedback aria-live="polite"></div>
+        </div>
+        <ul class="yn-list">
+          {%- for q in T.G2_YN %}
+          <li><span>{{ q }}</span>
+            <span class="yn" role="group" aria-label="{{ q }}">
+              <button type="button" class="chip" data-yn="{{ loop.index0 }}" data-val="yes" aria-pressed="false">Yes</button>
+              <button type="button" class="chip" data-yn="{{ loop.index0 }}" data-val="no" aria-pressed="false">Not yet</button>
+            </span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For everyone</p>
+      <h2 class="h2">General tips & motivation</h2>
+    </div>
+    <div class="grid grid-3">
+      <article class="card card-white">
+        <span class="ic-tile peri">{{ icon('clock', 22) }}</span>
+        <h3>Study environment & habits</h3>
+        <ul class="ticks">
+          <li>Put your phone away or switch to flight mode.</li>
+          <li>Try the Pomodoro technique: 25 min study, 5 min break.</li>
+          <li>Study at the same time every day; routine boosts motivation.</li>
+          <li>See English not as “a subject” but as “a life skill”.</li>
+          <li>Switch part of your social media to English and follow accounts in English.</li>
+        </ul>
+      </article>
+      <article class="card card-white">
+        <span class="ic-tile red">{{ icon('target', 22) }}</span>
+        <h3>Tracking & accountability</h3>
+        <ul class="ticks">
+          <li>Record your weekly study hours (target: 15–20 hours).</li>
+          <li>Find a language partner and practise regularly.</li>
+          <li>Form a small group where you share your progress.</li>
+          <li>Do a mini self-assessment each month: what did I learn, what is left?</li>
+        </ul>
+      </article>
+      <article class="card card-white">
+        <span class="ic-tile">{{ icon('star', 22) }}</span>
+        <h3>Remember</h3>
+        <ul class="ticks">
+          <li>Every mistake is a learning opportunity; don't be afraid to make them.</li>
+          <li>Track your progress: compare your level now to 3 months ago.</li>
+          <li>Celebrate small wins. If you learned 100 words, acknowledge it.</li>
+          <li>When you struggle, use your institution's language support services.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="quote">Language learning is a marathon, not a sprint. Small daily steps lead to big monthly gains.</div>
+    <div class="actions no-print" style="margin-top:28px">
+      <button class="btn btn-ink" type="button" data-print>{{ icon('print', 18) }} Print / save as PDF</button>
+      <button class="btn btn-ghost" type="button" data-reset>{{ icon('refresh', 18) }} Reset my progress</button>
+    </div>
+    <p class="muted small" style="margin-top:16px">Good luck! This toolkit is yours: add notes, highlight it, make it your own.</p>
+  </div>
+</section>
+<script type="application/json" id="toolkit-feedback">{{ T.FEEDBACK | json | safe }}</script>

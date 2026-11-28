@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+permalink: offline.html
+title: You're offline
+eleventyExcludeFromSitemap: true
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section">
+  <div class="wrap state-page">
+    <p class="eyebrow">No connection</p>
+    <h1 class="hero-title">You're offline.</h1>
+    <p class="lead">This page hasn't been saved on your device yet. Pages you've opened before still work without internet. Reconnect to see everything else.</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="index.html">{{ icon('home', 18) }} Home</a>
+      <a class="btn btn-ghost" href="how-to-study.html">How to Study</a>
+      <a class="btn btn-ghost" href="summer-toolkit.html">Summer Toolkit</a>
+    </div>
+  </div>
+</section>

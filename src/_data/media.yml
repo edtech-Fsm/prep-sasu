@@ -1,0 +1,387 @@
+orientation2026:
+  title: 2026–27 SASU Orientation
+  albums:
+  - caption: 2026–27 SASU Orientation
+    images:
+    - name: workshops-c1-1
+      w: 1080
+      h: 1350
+    - name: workshops-c1-2
+      w: 1080
+      h: 1350
+clubs2026:
+  title: 2026–27 Prep Clubs
+  albums:
+  - caption: 2026–27 Prep Clubs
+    images:
+    - name: prep-clubs-c1-1
+      w: 1131
+      h: 1600
+    - name: prep-clubs-c1-2
+      w: 1055
+      h: 1491
+    - name: prep-clubs-c1-3
+      w: 1066
+      h: 1600
+    - name: prep-clubs-c1-4
+      w: 1024
+      h: 1536
+photo2026:
+  title: 2026–27
+  albums:
+  - caption: SASU orientation 2026–27
+    images:
+    - name: photo-c1-1
+      w: 1200
+      h: 1600
+    - name: photo-c1-2
+      w: 1600
+      h: 1200
+    - name: photo-c1-3
+      w: 1200
+      h: 1600
+    - name: photo-c1-4
+      w: 1200
+      h: 1600
+    - name: photo-c1-5
+      w: 1600
+      h: 1200
+photo2025:
+  title: 2025–26
+  albums:
+  - caption: SASU Talks, conferences & New Year
+    images:
+    - name: photo-2025-26-c1-1
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-2
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-3
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-4
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-5
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-6
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-7
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-8
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c1-9
+      w: 1200
+      h: 1600
+  - caption: 'Peer session: faculty students share their experience'
+    images:
+    - name: photo-2025-26-c2-1
+      w: 901
+      h: 1600
+    - name: photo-2025-26-c2-2
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c2-3
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c2-4
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c2-5
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c2-6
+      w: 1600
+      h: 1200
+  - caption: Debate Appreciation · 20.04.2026
+    images:
+    - name: photo-2025-26-c3-1
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c3-2
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c3-3
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c3-4
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c3-5
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c3-6
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c3-7
+      w: 1600
+      h: 1200
+  - caption: Conference hall events
+    images:
+    - name: photo-2025-26-c4-1
+      w: 1600
+      h: 1200
+    - name: photo-2025-26-c4-2
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c4-3
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c4-4
+      w: 1200
+      h: 1600
+    - name: photo-2025-26-c4-5
+      w: 1200
+      h: 1600
+images:
+  workshops-c1-1:
+    w: 1080
+    h: 1350
+    sizes:
+    - 640
+    - 1080
+  workshops-c1-2:
+    w: 1080
+    h: 1350
+    sizes:
+    - 640
+    - 1080
+  prep-clubs-c1-1:
+    w: 1131
+    h: 1600
+    sizes:
+    - 640
+    - 1131
+  prep-clubs-c1-2:
+    w: 1055
+    h: 1491
+    sizes:
+    - 640
+    - 1055
+  prep-clubs-c1-3:
+    w: 1066
+    h: 1600
+    sizes:
+    - 640
+    - 1066
+  prep-clubs-c1-4:
+    w: 1024
+    h: 1536
+    sizes:
+    - 640
+    - 1024
+  photo-c1-1:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-c1-2:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-c1-3:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-c1-4:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-c1-5:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c1-1:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-2:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-3:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-4:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-5:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-6:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-7:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-8:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c1-9:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c2-1:
+    w: 901
+    h: 1600
+    sizes:
+    - 640
+    - 901
+  photo-2025-26-c2-2:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c2-3:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c2-4:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c2-5:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c2-6:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-1:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-2:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-3:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-4:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-5:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-6:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c3-7:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c4-1:
+    w: 1600
+    h: 1200
+    sizes:
+    - 640
+    - 1280
+  photo-2025-26-c4-2:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c4-3:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c4-4:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  photo-2025-26-c4-5:
+    w: 1200
+    h: 1600
+    sizes:
+    - 640
+    - 1200
+  ai-sasu-coach-img1:
+    w: 1152
+    h: 1993
+    sizes:
+    - 640
+    - 1152
+  together-1:
+    w: 989
+    h: 1400
+    sizes:
+    - 640
+    - 989
+  together-2:
+    w: 989
+    h: 1400
+    sizes:
+    - 640
+    - 989

@@ -1,0 +1,10 @@
+{%- from "partials/icons.njk" import icon -%}
+<dialog class="search-dialog" data-search aria-label="Search the site">
+  <form method="dialog" class="search-box" role="search">
+    {{ icon('search', 22) }}
+    <input type="search" id="site-search" name="q" placeholder="Search pages, guides, links, files…" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-hint">
+    <button class="icon-btn" type="submit" value="close" aria-label="Close search">{{ icon('close') }}</button>
+  </form>
+  <p class="search-hint" id="search-hint">Try “writing”, “listening”, “FSMEPT” or “appointment”. Use ↑ ↓ and Enter.</p>
+  <ul class="search-results" id="search-results" role="listbox" aria-label="Results"></ul>
+</dialog>

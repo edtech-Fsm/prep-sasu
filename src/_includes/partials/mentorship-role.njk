@@ -1,0 +1,43 @@
+{#- Mentor / mentee page body. Set `roleId` before including. -#}
+{%- from "partials/icons.njk" import icon -%}
+{%- set role = people.mentorship.roles | where('id', roleId) | first -%}
+{% include "partials/hero.njk" %}
+<section class="section-tight">
+  <div class="wrap role-layout">
+    <figure class="role-poster-big">
+      <button type="button" data-lightbox="poster" data-full="assets/img/photos/{{ role.poster }}-{{ media.images[role.poster].sizes | last }}.webp" data-alt="SASU Together {{ role.name }} poster" data-caption="SASU Together · {{ role.name }} poster">
+        {% img media, role.poster, 'SASU Together ' + role.name + ' poster', '(max-width: 900px) 90vw, 440px', '', 'eager' %}
+      </button>
+      <figcaption><a href="{{ role.posterUrl }}" target="_blank" rel="noopener">Open the poster in Google Drive {{ icon('arrow-up-right', 14) }}</a></figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">How to apply</p>
+      <h2 class="h2" style="margin:10px 0 24px">Three steps</h2>
+      <ol class="apply-steps">
+        {%- for d in people.mentorship.documents %}
+        <li class="card card-white">
+          <span class="step-n">{{ loop.index }}</span>
+          <div class="step-main">
+            <span class="badge">{{ d.format }}</span>
+            <h3>{{ d.title }}</h3>
+            <div class="actions">
+              <a class="btn btn-ghost btn-sm" href="{{ d.view }}" target="_blank" rel="noopener">{{ icon('eye', 16) }} View</a>
+              <a class="btn btn-ghost btn-sm" href="{{ d.download }}" target="_blank" rel="noopener">{{ icon('download', 16) }} Download</a>
+            </div>
+          </div>
+        </li>
+        {%- endfor %}
+        <li class="card card-ink">
+          <span class="step-n">3</span>
+          <div class="step-main">
+            <span class="badge badge-peri">Google Form</span>
+            <h3>Başvuru Formu / Application Form</h3>
+            <div class="actions"><a class="btn btn-light btn-sm" href="{{ role.form }}" target="_blank" rel="noopener">{{ icon('form', 16) }} SASU Together application ({{ role.name }}) {{ icon('arrow-up-right', 16) }}</a></div>
+          </div>
+        </li>
+      </ol>
+      <p class="muted small" style="margin-top:18px">Log in with your FSM account to open the documents and the form.
+        {%- set other = people.mentorship.roles | whereNot('id', roleId) | first %} Looking for the {{ other.name | lower }} page? <a href="{{ other.page }}">Go to {{ other.name }}</a>.</p>
+    </div>
+  </div>
+</section>

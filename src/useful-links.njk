@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+permalink: useful-links.html
+title: Useful Links
+heroTitle: English learning resources
+heroLead: Websites and apps that help you improve your English and practise every day. <span lang="tr" class="tr-line">İngilizcenizi geliştirmenize ve pratik yapmanıza yardımcı olacak web siteleri.</span>
+---
+{%- from "partials/icons.njk" import icon, skillIcon -%}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight" data-filter-scope>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filter by skill">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All skills</button>
+        {%- for c in usefulLinks.categories %}
+        <button class="chip" type="button" data-filter="{{ c.skill | slug }}" aria-pressed="false">{{ skillIcon(c.skill, 16) }} {{ c.skill }}</button>
+        {%- endfor %}
+      </div>
+      <label class="search-field">{{ icon('search', 18) }}<span class="sr-only">Search links</span><input type="search" placeholder="Search links" data-filter-search></label>
+    </div>
+
+    {%- for c in usefulLinks.categories %}
+    <div class="link-group" data-filter-group>
+      <h2 class="link-group-title"><span class="ic-tile peri">{{ skillIcon(c.skill, 22) }}</span>{{ c.skill }} practice <span class="count muted">{{ c.links | length }}</span></h2>
+      <ul class="link-grid">
+        {%- for l in c.links %}
+        <li data-tags="{{ c.skill | slug }}">
+          <a class="link-card" href="{{ l.url }}" target="_blank" rel="noopener">
+            <span class="lc-mono" aria-hidden="true">{{ l.name | first }}</span>
+            <span class="lc-main"><span class="lc-name">{{ l.name }}</span><span class="lc-domain">{{ l.url | domain }}</span></span>
+            <span class="go">{{ icon('arrow-up-right', 18) }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+    <p class="empty" data-filter-empty hidden>No links match your search. Try another word or choose “All skills”.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="tip-band">
+      <span class="display">Practise a little every day.</span>
+      <p>{{ usefulLinks.tip }}</p>
+      <a class="btn btn-light" href="summer-toolkit.html">Plan your practice {{ icon('arrow', 18) }}</a>
+    </div>
+  </div>
+</section>

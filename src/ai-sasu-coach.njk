@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+permalink: ai-sasu-coach.html
+title: AI SASU Coach
+heroTitle: Level up your English.
+heroLead: The Prep SASU AI Academic Coach is there whenever you study. Learn, practise, grow — on your phone or computer, any time of day.
+---
+{%- from "partials/icons.njk" import icon -%}
+{% set heroActions %}
+<a class="btn btn-ink btn-lg" href="{{ unit.apps.coach }}" target="_blank" rel="noopener">{{ icon('bot', 20) }} Open the AI Coach {{ icon('arrow-up-right', 18) }}</a>
+<a class="btn btn-ghost" href="ai-writing-support.html">{{ icon('pen', 18) }} Writing bots</a>
+{% endset %}
+{% set heroAside %}
+<div class="coach-qr card card-white">
+  <div class="qr">{% include "qr/coach.svg" %}</div>
+  <div>
+    <p class="eyebrow">Scan me</p>
+    <p>Point your phone camera at the code to open the coach. No app needed.</p>
+  </div>
+</div>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight">
+  <div class="wrap coach-grid">
+    <ol class="steps steps-2">
+      <li><h2 class="h3">Open the coach</h2><p>Scan the code, or use the button above on a computer.</p></li>
+      <li><h2 class="h3">Say what you're working on</h2><p>Tell it your level and the skill or topic you want to practise.</p></li>
+      <li><h2 class="h3">Practise and ask</h2><p>Answer its questions, ask for examples, and try again.</p></li>
+      <li><h2 class="h3">Still stuck?</h2><p>Bring your question to a one-to-one session with SASU.</p></li>
+    </ol>
+    <figure class="coach-poster">
+      <button type="button" data-lightbox="coach" data-full="assets/img/photos/ai-sasu-coach-img1-1152.webp" data-alt="Prep SASU AI Academic Coach poster" data-caption="Prep SASU AI Academic Coach poster">
+        {% img media, 'ai-sasu-coach-img1', 'Prep SASU AI Academic Coach poster: Level up your English! Scan me. Learn, Practice, Grow!', '(max-width: 900px) 90vw, 420px' %}
+      </button>
+      <figcaption>The coach poster, as shared in classrooms.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="notice">{{ icon('info', 20) }}<span>The coach runs on ChatGPT. You may need a free ChatGPT account to start a conversation. Avoid sharing personal information beyond your English practice.</span></p>
+  </div>
+</section>

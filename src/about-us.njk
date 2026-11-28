@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+permalink: about-us.html
+title: About us
+heroTitle: Meet the team
+heroLead: The Prep SASU team supports students across the English Preparatory Program at FSMVU. Come and see us in our office, or send us an e-mail.
+---
+{%- from "partials/icons.njk" import icon -%}
+{% include "partials/hero.njk" %}
+<section class="section-tight">
+  <div class="wrap grid grid-2">
+    {%- for p in people.team %}
+    <article class="card card-white person">
+      <div class="person-top">
+        <span class="avatar" aria-hidden="true">{{ p.initials }}</span>
+        <div>
+          <h2 class="h3">{{ p.name }}</h2>
+          <p class="person-role">{{ p.role }}</p>
+        </div>
+      </div>
+      <dl class="person-facts">
+        <div><dt>{{ icon('cap', 18) }}<span class="sr-only">Education</span></dt><dd>{% for e in p.education %}{{ e }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+        <div><dt>{{ icon('pin', 18) }}<span class="sr-only">Office</span></dt><dd>Office {{ p.office }}</dd></div>
+        <div><dt>{{ icon('mail', 18) }}<span class="sr-only">E-mail</span></dt><dd><a href="mailto:{{ p.email }}">{{ p.email }}</a></dd></div>
+      </dl>
+      <div class="card-foot">
+        <a class="btn btn-ink btn-sm" href="mailto:{{ p.email }}">{{ icon('mail', 16) }} Contact</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy="{{ p.email }}">Copy e-mail</button>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid grid-2">
+    <a class="card card-red insta" href="{{ site.contact.instagramUrl }}" target="_blank" rel="noopener">
+      <span class="ic-tile">{{ icon('instagram', 24) }}</span>
+      <p class="eyebrow" style="color:rgba(255,255,255,.8)">Follow us on Instagram</p>
+      <h2 class="display" style="font-size:clamp(2rem,4vw,3rem)">@{{ site.contact.instagram }}</h2>
+      <p>Stay updated with SASU news and events.</p>
+      <span class="card-link">Follow {{ icon('arrow-up-right', 18) }}</span>
+    </a>
+    <div class="card card-white">
+      <span class="ic-tile peri">{{ icon('pin', 24) }}</span>
+      <h2 class="h3">Visit or write to us</h2>
+      <p><b>PREP SASU office:</b> {{ site.contact.office }}</p>
+      <p><b>E-mail:</b> <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+      <div class="card-foot"><a class="btn btn-ghost btn-sm" href="how-sasu-works.html">How SASU works {{ icon('arrow', 16) }}</a><a class="btn btn-red btn-sm" href="appointments.html">Book a session</a></div>
+    </div>
+  </div>
+</section>

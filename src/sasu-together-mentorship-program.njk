@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+permalink: sasu-together-mentorship-program.html
+title: SASU Together
+heroTitle: SASU Together
+heroLead: The SASU Together Mentorship Program connects faculty students who completed prep with the students who are in prep now.
+---
+{%- from "partials/icons.njk" import icon -%}
+{% include "partials/hero.njk" %}
+<section class="section-tight">
+  <div class="wrap grid grid-2">
+    {%- for r in people.mentorship.roles %}
+    <a class="card card-white role-card" href="{{ r.page }}">
+      <div class="role-poster">{% img media, r.poster, 'SASU Together ' + r.name + ' poster', '(max-width: 640px) 80vw, 260px' %}</div>
+      <div class="role-text">
+        <p class="eyebrow">{{ r.whoEn }}</p>
+        <h2 class="display role-name">{{ r.name }}</h2>
+        <p class="muted small" lang="tr">{{ r.who }}</p>
+        <p>{{ 'Share your prep experience and guide a prep student through the year.' if r.id == 'mentor' else 'Get support from a faculty student who has been through prep.' }}</p>
+        <span class="btn btn-ink btn-sm">Read more & apply {{ icon('arrow', 16) }}</span>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How to join</p>
+      <h2 class="h2">Three steps for mentors and mentees</h2>
+    </div>
+    <ol class="steps steps-3">
+      <li><h3>Read the handbook</h3><p>The El Kitabı / Handbook explains how the program works.</p></li>
+      <li><h3>Read the agreement</h3><p>The Taahhütname / Agreement sets out what you commit to.</p></li>
+      <li><h3>Apply</h3><p>Fill in the application form for your role: mentor or mentee.</p></li>
+    </ol>
+  </div>
+</section>

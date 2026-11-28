@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+permalink: photo-2025-26.html
+title: 2025–26 Photos
+heroTitle: Photos 2025–26
+heroLead: Conferences, peer sessions, debates and events from last year.
+---
+{%- from "partials/gallery.njk" import gallery -%}
+{% set heroActions %}
+<nav class="tabs" aria-label="Year">
+  <a class="tab" href="photo.html">2026–27</a>
+  <a class="tab" href="photo-2025-26.html" aria-current="page" aria-selected="true">2025–26</a>
+</nav>
+{% endset %}
+{% include "partials/hero.njk" %}
+<section class="section-tight">
+  <div class="wrap">
+    {{ gallery(media, media.photo2025.albums, 'p2025', '2025–26') }}
+  </div>
+</section>

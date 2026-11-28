@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+permalink: how-sasu-works.html
+title: How SASU Works
+heroTitle: How SASU works
+heroLead: The Preparatory Student Academic Support Unit stands by every prep student during their English learning journey. <span lang="tr" class="tr-line">Hazırlık Öğrenci Akademik Destek Birimi</span>
+---
+{%- from "partials/icons.njk" import icon -%}
+{% set heroActions %}
+<div class="lang-switch" data-lang-switch role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="tr" aria-pressed="false" lang="tr">Türkçe</button>
+</div>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight">
+  <div class="wrap mission-grid">
+    <div class="prose">
+      <h2 class="h2" data-lang-block="en">How we work</h2>
+      <h2 class="h2" data-lang-block="tr" lang="tr">Nasıl çalışıyoruz</h2>
+      <p class="lead" data-lang-block="en">{{ unit.intro.en }}</p>
+      <p class="lead" data-lang-block="tr" lang="tr">{{ unit.intro.tr }}</p>
+    </div>
+    <div class="card card-ink mission">
+      <p class="eyebrow" data-lang-block="en">Our purpose (our mission)</p>
+      <p class="eyebrow" data-lang-block="tr" lang="tr">Amacımız (misyonumuz)</p>
+      <p class="mission-text" data-lang-block="en">{{ unit.mission.en }}</p>
+      <p class="mission-text" data-lang-block="tr" lang="tr">{{ unit.mission.tr }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-lang-block="en">Our activities</p>
+      <p class="eyebrow" data-lang-block="tr" lang="tr">Faaliyetlerimiz</p>
+      <h2 class="h2" data-lang-block="en">What we offer</h2>
+      <h2 class="h2" data-lang-block="tr" lang="tr">Neler sunuyoruz</h2>
+    </div>
+    <div class="grid grid-3 activities">
+      {%- for a in unit.activities %}
+      <a class="card card-white" href="{{ a.link }}">
+        <span class="ic-tile {{ ['red', 'peri', '', 'peri', 'red'][loop.index0] }}">{{ icon(a.icon, 24) }}</span>
+        <h3 data-lang-block="en">{{ a.en.title }}</h3>
+        <h3 data-lang-block="tr" lang="tr">{{ a.tr.title }}</h3>
+        <p data-lang-block="en">{{ a.en.text }}</p>
+        <p data-lang-block="tr" lang="tr">{{ a.tr.text }}</p>
+        <span class="card-link">{{ icon('arrow', 18) }}</span>
+      </a>
+      {%- endfor %}
+      <div class="card card-peri">
+        <span class="ic-tile" style="background:rgba(255,255,255,.45)">{{ icon('mail', 24) }}</span>
+        <h3 data-lang-block="en">Contact</h3>
+        <h3 data-lang-block="tr" lang="tr">İletişim</h3>
+        <p><b>PREP SASU</b> · Office {{ site.contact.office }}</p>
+        <p><a href="mailto:{{ site.contact.email }}" style="color:var(--ink)">{{ site.contact.email }}</a></p>
+        <div class="card-foot"><button class="btn btn-ink btn-sm" type="button" data-copy="{{ site.contact.email }}">Copy e-mail</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How to use the unit</p>
+      <h2 class="h2">Four services</h2>
+    </div>
+    <ol class="services services-ink">
+      {%- for s in unit.services %}
+      <li><span class="num">0{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p><a class="card-link" href="{{ s.link }}">{{ s.cta }} {{ icon('arrow', 16) }}</a></li>
+      {%- endfor %}
+    </ol>
+    <p class="notice" style="margin-top:36px">{{ icon('info', 20) }}<span><strong>Important:</strong> {{ unit.notice }}</span></p>
+  </div>
+</section>

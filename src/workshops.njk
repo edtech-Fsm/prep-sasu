@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+permalink: workshops.html
+title: Workshops
+heroTitle: Workshops
+heroLead: Workshops on academic skills, learning strategies and techniques, run by our instructors. In each session you practise how to improve a specific skill using strategies you can keep using on your own.
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- from "partials/gallery.njk" import posters -%}
+{% set heroAside %}
+<dl class="facts">
+  <div><dt>{{ icon('calendar', 18) }} When</dt><dd>On the same day and at the same time for every class</dd></div>
+  <div><dt>{{ icon('message', 18) }} Details</dt><dd>Shared on Google Classroom</dd></div>
+  <div><dt>{{ icon('users', 18) }} Run by</dt><dd>Prep SASU instructors</dd></div>
+</dl>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight">
+  <div class="wrap feature-split">
+    <div class="section-head">
+      <p class="eyebrow">2026–27</p>
+      <h2 class="h2">SASU Orientation</h2>
+      <p class="lead">This year's workshops started with the SASU orientation, including <strong>Workshop 2: How to succeed in English prep school</strong> for intermediate and upper-intermediate classes, facilitated by Zeynep Yedikardaş on 29 September 2026.</p>
+      <div class="actions"><a class="btn btn-ghost" href="photo.html">{{ icon('camera', 18) }} 2026–27 photos</a></div>
+    </div>
+    {{ posters(media, media.orientation2026.albums[0].images, 'orientation', '2026–27 SASU Orientation') }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head split">
+      <p class="eyebrow">Archive</p>
+      <h2 class="h2">Workshop materials</h2>
+      <p class="lead">Worksheets, templates, transcripts and answer keys from previous workshops.</p>
+    </div>
+    <a class="archive-card" href="2025-26-workshops.html">
+      <span class="ac-year display">2025<span class="hl">–</span>26</span>
+      <span class="ac-text">
+        <span class="h3">2025–26 Workshops</span>
+        <span class="muted">Listening note-taking (Cornell method), speaking planning and vocabulary clue hunts, for two level groups.</span>
+      </span>
+      <span class="ev-go">{{ icon('arrow', 20) }}</span>
+    </a>
+  </div>
+</section>

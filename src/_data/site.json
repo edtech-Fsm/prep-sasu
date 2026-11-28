@@ -1,0 +1,47 @@
+{
+  "name": "FSMVU Prep SASU",
+  "shortName": "Prep SASU",
+  "unit": "Student Academic Support Unit",
+  "unitTr": "Öğrenci Akademik Destek Birimi",
+  "fullName": "Preparatory Student Academic Support Unit",
+  "fullNameTr": "Hazırlık Öğrenci Akademik Destek Birimi",
+  "university": "Fatih Sultan Mehmet Vakıf Üniversitesi",
+  "universityEn": "Fatih Sultan Mehmet Vakıf University",
+  "department": "Yabancı Diller Bölümü",
+  "departmentEn": "Foreign Languages Department · English Preparatory Program",
+  "description": "Study guides, AI tools, workshops, clubs and one-to-one support for every prep student at FSMVU.",
+  "url": "https://edtech-fsm.github.io/prep-sasu/",
+  "contact": {
+    "office": "B Block, B207",
+    "email": "prepstudentsupport@fsm.edu.tr",
+    "instagram": "fsmprepsasu",
+    "instagramUrl": "https://www.instagram.com/fsmprepsasu",
+    "prepSite": "https://prep.fsm.edu.tr"
+  },
+  "groups": [
+    { "id": "study", "name": "Study", "blurb": "Guides, exam practice and self-study plans" },
+    { "id": "ai", "name": "AI tools", "blurb": "AI coaches you can use any time" },
+    { "id": "support", "name": "Support", "blurb": "One-to-one help and progress check-ins" },
+    { "id": "events", "name": "Events & clubs", "blurb": "Workshops, clubs and photos" },
+    { "id": "about", "name": "About", "blurb": "Who we are and how we work" }
+  ],
+  "pages": [
+    { "n": "01", "file": "how-to-study.html", "title": "How to Study", "group": "study", "tag": "Study guides", "desc": "Step-by-step guides for every skill, in Turkish and English." },
+    { "n": "02", "file": "ai-sasu-coach.html", "title": "AI SASU Coach", "group": "ai", "tag": "AI tool", "desc": "Your 24/7 AI academic coach for English." },
+    { "n": "03", "file": "ai-writing-support.html", "title": "AI Writing Support", "group": "ai", "tag": "AI tool", "desc": "Level-based writing bots with instant feedback." },
+    { "n": "04", "file": "weekly-self-evaluation.html", "title": "Weekly Self-Evaluation", "group": "support", "tag": "Progress", "desc": "Reflect on your week, skill by skill." },
+    { "n": "05", "file": "fsmept-sample.html", "title": "FSMEPT Sample", "group": "study", "tag": "Exam prep", "desc": "Practice sets for every part of the FSMEPT exam." },
+    { "n": "06", "file": "summer-toolkit.html", "title": "Summer Toolkit", "group": "study", "tag": "Self-study", "desc": "An 8–10 week plan for repeating prep or moving to faculty." },
+    { "n": "07", "file": "useful-links.html", "title": "Useful Links", "group": "study", "tag": "Resources", "desc": "Hand-picked websites and apps for each skill." },
+    { "n": "08", "file": "workshops.html", "title": "Workshops", "group": "events", "tag": "Events", "desc": "Skill workshops run by our instructors.",
+      "children": [ { "file": "2025-26-workshops.html", "title": "2025–26 Workshops" } ] },
+    { "n": "09", "file": "prep-clubs.html", "title": "Prep Clubs", "group": "events", "tag": "Clubs", "desc": "Clubs and activities beyond the classroom." },
+    { "n": "10", "file": "sasu-together-mentorship-program.html", "title": "SASU Together", "group": "support", "tag": "Mentorship", "isNew": true, "desc": "Faculty students mentoring prep students.",
+      "children": [ { "file": "mentor-sasu-together-mentorship-program.html", "title": "Mentor" }, { "file": "mentee-sasu-together-mentorship-program.html", "title": "Mentee" } ] },
+    { "n": "11", "file": "photo.html", "title": "Photo", "group": "events", "tag": "Gallery", "desc": "Moments from SASU events.",
+      "children": [ { "file": "photo-2025-26.html", "title": "2025–26" } ] },
+    { "n": "12", "file": "appointments.html", "title": "Appointments", "group": "support", "tag": "Support", "desc": "Book a 20-minute one-to-one session." },
+    { "n": "13", "file": "how-sasu-works.html", "title": "How SASU Works", "group": "about", "tag": "About", "desc": "Our mission, services and how to use them." },
+    { "n": "14", "file": "about-us.html", "title": "About us", "group": "about", "tag": "Team", "desc": "Meet the SASU team." }
+  ]
+}

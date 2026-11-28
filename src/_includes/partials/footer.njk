@@ -1,0 +1,37 @@
+{%- from "partials/icons.njk" import icon -%}
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-motto" lang="tr">Birlikte daha <span class="outline">güçlüyüz.</span></p>
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand brand-light" href="index.html"><span class="brand-mark" aria-hidden="true">SASU<i></i></span><span class="sr-only">Prep SASU home</span></a>
+        <p>{{ site.fullName }}<br><span lang="tr">{{ site.fullNameTr }}</span></p>
+        <p class="muted">{{ site.universityEn }}<br>{{ site.departmentEn }}</p>
+      </div>
+      {%- for g in site.groups %}
+      <nav class="footer-col" aria-label="{{ g.name }}">
+        <h2>{{ g.name }}</h2>
+        <ul>
+          {%- for p in site.pages | inGroup(g.id) %}
+          <li><a href="{{ p.file }}">{{ p.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      {%- endfor %}
+      <div class="footer-col footer-contact">
+        <h2>Contact</h2>
+        <ul>
+          <li>{{ icon('pin', 16) }}<span>Office: {{ site.contact.office }}</span></li>
+          <li>{{ icon('mail', 16) }}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+          <li>{{ icon('instagram', 16) }}<a href="{{ site.contact.instagramUrl }}" target="_blank" rel="noopener">@{{ site.contact.instagram }}</a></li>
+          <li>{{ icon('globe', 16) }}<a href="{{ site.contact.prepSite }}" target="_blank" rel="noopener">prep.fsm.edu.tr</a></li>
+        </ul>
+        <button class="btn btn-light btn-sm install-btn" type="button" data-install hidden>{{ icon('install', 18) }} Install the app</button>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© {{ build.year }} {{ site.name }} · {{ site.university }}</span>
+      <a href="#main" class="to-top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

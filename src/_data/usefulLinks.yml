@@ -1,0 +1,76 @@
+intro: Websites that help you improve your English and practise every day.
+intro_tr: İngilizcenizi geliştirmenize ve pratik yapmanıza yardımcı olacak web siteleri
+tip: Practise a little every day for the best results. Regular practice is the key to improvement.
+categories:
+- skill: Speaking
+  links:
+  - name: British Council - Speaking Skill
+    url: https://learnenglish.britishcouncil.org/skills/speaking
+  - name: SmallTalk2.me
+    url: https://app.smalltalk2.me/
+  - name: BBC Learning English
+    url: https://www.bbc.co.uk/learningenglish
+  - name: Conversation Exchange
+    url: https://www.conversationexchange.com/index.php?lg=en
+  - name: SpeechYard
+    url: https://speechyard.com/
+  - name: Call Annie AI
+    url: https://callannie.ai/
+  - name: Speak and Improve
+    url: https://www.speakandimprove.com
+  - name: Gliglish
+    url: https://gliglish.com/
+- skill: Writing
+  links:
+  - name: British Council - Writing Skills
+    url: https://learnenglish.britishcouncil.org/skills/writing
+  - name: BBC Learning English
+    url: https://www.bbc.co.uk/learningenglish
+  - name: Grammarly
+    url: https://www.grammarly.com/
+  - name: Purdue OWL
+    url: https://owl.purdue.edu/owl/
+  - name: ReadWriteThink
+    url: https://www.readwritethink.org/
+  - name: Hemingway Editor
+    url: https://hemingwayapp.com/
+  - name: Daily Page
+    url: https://www.dailypage.co/
+- skill: Reading
+  links:
+  - name: Test English
+    url: https://test-english.com/
+  - name: British Council - Reading Skills
+    url: https://learnenglish.britishcouncil.org/skills/reading
+  - name: VOA Learning English
+    url: https://learningenglish.voanews.com/
+  - name: News in Levels
+    url: https://www.newsinlevels.com/
+  - name: BBC Learning English
+    url: https://www.bbc.co.uk/learningenglish
+  - name: Smithsonian Magazine
+    url: https://www.smithsonianmag.com/category/teachers/
+  - name: Project Gutenberg
+    url: https://www.gutenberg.org/
+  - name: NY Times International
+    url: https://www.nytimes.com/international/
+  - name: Scientific American
+    url: https://www.scientificamerican.com/
+  - name: Breaking News English
+    url: https://breakingnewsenglish.com/
+- skill: Listening
+  links:
+  - name: Learn English With TV Series
+    url: https://www.youtube.com/c/LearnEnglishWithTVSeries
+  - name: Test English
+    url: https://test-english.com/
+  - name: British Council - Listening Skill
+    url: https://learnenglish.britishcouncil.org/skills/listening
+  - name: VOA Learning English
+    url: https://learningenglish.voanews.com/
+  - name: BBC Learning English
+    url: https://www.bbc.co.uk/learningenglish
+  - name: ESL Lab
+    url: https://www.esl-lab.com/
+  - name: Lyrics Training
+    url: https://lyricstraining.com/

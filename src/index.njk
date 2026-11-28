@@ -1,0 +1,172 @@
+---
+layout: layouts/base.njk
+permalink: index.html
+isHome: true
+bodyClass: home
+description: Study guides, AI tools, workshops, clubs and one-to-one support for every prep student at Fatih Sultan Mehmet Vakıf University.
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="home-hero">
+  <div class="wrap">
+    <div class="hh-meta">
+      <span><b>FSMVU</b> — Prep</span>
+      <span><i class="live"></i>İstanbul <time data-clock>--:--</time></span>
+      <span lang="tr">Yabancı Diller Bölümü</span>
+      <span lang="tr">Öğrenci Akademik Destek Birimi</span>
+    </div>
+    <div class="hh-grid">
+      <h1 class="hh-mark" aria-label="SASU — Student Academic Support Unit">
+        <span aria-hidden="true">S<span class="outline">A</span><span class="hl">S</span>U<i class="dot"></i></span>
+      </h1>
+      <div class="hh-side">
+      <a class="hh-badge" href="#start" aria-label="Scroll to quick links">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+          <text><textPath href="#circ" startOffset="0">KEŞFET · EXPLORE · KEŞFET · EXPLORE ·</textPath></text></svg>
+        <span>{{ icon('arrow', 22) }}</span>
+      </a>
+        <p class="hh-title">Student <span class="hl">Academic</span><br>Support Unit</p>
+        <p class="hh-desc">Study guides, AI tools, workshops, clubs and one-to-one support for every prep student at FSMVU.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="appointments.html">{{ icon('calendar', 18) }} Book a session</a>
+          <a class="btn btn-ghost" href="#everything">Explore SASU {{ icon('arrow', 18) }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  {%- for i in [1, 2] %}<span>Study smarter</span><span>Write better</span><span>Practise more</span><span>Connect</span><span>Grow</span><span lang="tr">Birlikte daha güçlüyüz</span>{% endfor -%}
+</div></div>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head split">
+      <p class="eyebrow">Start here</p>
+      <h2 class="h2">What do you need today?</h2>
+      <a class="sh-aside btn btn-ghost btn-sm" href="how-sasu-works.html">How SASU works {{ icon('arrow', 16) }}</a>
+    </div>
+    <div class="grid grid-4 quick">
+      <a class="card card-red reveal" href="appointments.html">
+        <span class="ic-tile">{{ icon('calendar', 24) }}</span>
+        <h3>Talk to an advisor</h3>
+        <p>Book a 20-minute one-to-one session for a specific academic challenge.</p>
+        <span class="card-link">Book a session {{ icon('arrow', 18) }}</span>
+      </a>
+      <a class="card card-ink reveal" href="ai-sasu-coach.html">
+        <span class="ic-tile">{{ icon('bot', 24) }}</span>
+        <h3>Ask the AI Coach</h3>
+        <p>Practise English and get study advice from the Prep SASU AI Coach, any time.</p>
+        <span class="card-link" style="color:inherit">Open the coach {{ icon('arrow', 18) }}</span>
+      </a>
+      <a class="card card-peri reveal" href="how-to-study.html">
+        <span class="ic-tile" style="background:rgba(255,255,255,.45)">{{ icon('slides', 24) }}</span>
+        <h3>Learn how to study</h3>
+        <p>Guides for grammar, listening, reading, speaking, vocabulary and writing.</p>
+        <span class="card-link">See the guides {{ icon('arrow', 18) }}</span>
+      </a>
+      <a class="card card-white reveal" href="weekly-self-evaluation.html">
+        <span class="ic-tile peri">{{ icon('target', 24) }}</span>
+        <h3>Check your week</h3>
+        <p>A short self-evaluation that shows which skills need attention.</p>
+        <span class="card-link">Start the check {{ icon('arrow', 18) }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink" id="everything">
+  <div class="wrap" data-filter-scope>
+    <div class="ev-head">
+      <h2 class="ev-title">Everything<br>SASU<sup>({{ site.pages | length }})</sup></h2>
+      <div class="chips" role="group" aria-label="Filter pages">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        {%- for g in site.groups %}
+        <button class="chip" type="button" data-filter="{{ g.id }}" aria-pressed="false">{{ g.name }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+    <ol class="ev-list">
+      {%- for p in site.pages %}
+      <li class="ev-row" data-tags="{{ p.group }}">
+        <a class="ev-link" href="{{ p.file }}">
+          <span class="num">{{ p.n }}</span>
+          <span class="ev-name">{{ p.title }}{% if p.isNew %} <em class="badge-new">New</em>{% endif %}</span>
+          <span class="ev-desc">{{ p.desc }}</span>
+          <span class="ev-tag">{{ p.tag }}</span>
+          <span class="ev-go">{{ icon('arrow', 18) }}</span>
+        </a>
+        {%- if p.children %}
+        <span class="ev-children">{% for c in p.children %}<a href="{{ c.file }}">{{ c.title }} {{ icon('arrow-up-right', 13) }}</a>{% endfor %}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How SASU works</p>
+      <h2 class="h2">Four ways we support you</h2>
+      <p class="lead">Supporting you on your academic journey: improving your English, developing effective study strategies, and staying motivated throughout the year.</p>
+    </div>
+    <ol class="services">
+      {%- for s in unit.services %}
+      <li class="reveal">
+        <span class="num">0{{ loop.index }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+        <a class="card-link" href="{{ s.link }}">{{ s.cta }} {{ icon('arrow', 16) }}</a>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="notice" style="margin-top:32px">{{ icon('info', 20) }}<span><strong>Please note:</strong> {{ unit.notice }}</span></p>
+  </div>
+</section>
+
+<section class="promo">
+  <a class="promo-together" href="sasu-together-mentorship-program.html">
+    <div class="pt-text">
+      <p class="eyebrow">New · Mentorship program</p>
+      <h2 class="display pt-title">SASU<br><span class="hl">Together</span></h2>
+      <p>Faculty students who finished prep, mentoring the students who are in prep now.</p>
+      <span class="actions"><span class="btn btn-ink btn-sm">Become a mentor</span><span class="btn btn-ghost btn-sm">Join as a mentee</span></span>
+    </div>
+    <div class="pt-posters" aria-hidden="true">
+      {% img media, 'together-1', '', '(max-width: 900px) 40vw, 220px', 'p1' %}
+      {% img media, 'together-2', '', '(max-width: 900px) 40vw, 220px', 'p2' %}
+    </div>
+  </a>
+  <a class="promo-book" href="appointments.html">
+    <p class="eyebrow">Need help?</p>
+    <span class="pb-arrow">{{ icon('arrow-up-right', 120) }}</span>
+    <h2 class="display">Book a<br>session.</h2>
+    <span class="btn btn-outline-light">{{ icon('calendar', 18) }} Appointments</span>
+  </a>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head split">
+      <p class="eyebrow">Latest from SASU</p>
+      <h2 class="h2">Talks, workshops & events</h2>
+      <a class="sh-aside btn btn-ghost btn-sm" href="photo-2025-26.html">{{ icon('camera', 16) }} All photos</a>
+    </div>
+    <div class="latest">
+      <a class="latest-item l-main" href="workshops.html">
+        {% img media, media.orientation2026.albums[0].images[0].name, 'Workshop 2: How to succeed in English prep school, 29 September 2026', '(max-width: 900px) 100vw, 520px' %}
+        <span class="latest-cap"><span class="badge badge-ink">2026–27</span> Orientation workshops</span>
+      </a>
+      {%- set picks = [media.photo2025.albums[0].images[0], media.photo2025.albums[1].images[0], media.photo2025.albums[3].images[0]] %}
+      {%- set caps = ['SASU Talks: “Kişiliğin Şifreleri”', 'Peer session with faculty students', 'Conference hall event'] %}
+      {%- for im in picks %}
+      <a class="latest-item" href="photo-2025-26.html">
+        {% img media, im.name, caps[loop.index0], '(max-width: 900px) 50vw, 340px' %}
+        <span class="latest-cap"><span class="badge">2025–26</span> {{ caps[loop.index0] }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

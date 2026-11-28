@@ -1,0 +1,93 @@
+levels:
+- id: a2
+  name: Elementary & Pre-Intermediate
+  cefr: A1–A2
+  skills:
+  - skill: Grammar
+    tr:
+      title: DİLBİLGİSİ(GRAMER) nasıl çalışılır
+      url: https://docs.google.com/presentation/d/1HSzo5luq2bZpf_2KsXf4QXDVlDsIet9B/edit
+    en:
+      title: How to study GRAMMAR_ENG
+      url: https://docs.google.com/presentation/d/1vvCRMUSGA3IISFAiUPw2X_E7uRAvzYMm/edit
+  - skill: Listening
+    tr:
+      title: DİNLEME Becerisine Nasıl Çalışılır
+      url: https://docs.google.com/presentation/d/1dNP4hLsc2cRenBAbqc3XKcqBsyjzv4Cu/edit
+    en:
+      title: How to Study LISTENING
+      url: https://docs.google.com/presentation/d/1jUL_4luHuClU08xCcC7fM3rzbO6M65UA/edit
+  - skill: Reading
+    tr:
+      title: OKUMA becerisine nasıl çalışılır
+      url: https://docs.google.com/presentation/d/1ubDyZH4mKe4M15aHjKNt5AqnBZODIHQx/edit
+    en:
+      title: How to Study READING
+      url: https://docs.google.com/presentation/d/1lHfBG0AZXZWDSKMXXk0LPr7wF1PHChON/edit
+  - skill: Speaking
+    tr:
+      title: KONUŞMA Becerisine Nasıl Çalışılır
+      url: https://docs.google.com/presentation/d/1oFQogu5vZmVvCytZfObzHCWF92AEDBpH/edit
+    en:
+      title: How to Study SPEAKING
+      url: https://docs.google.com/presentation/d/1SipaqEZhJh4wcpdR8lH9Pai987KB2wfu/edit
+  - skill: Vocabulary
+    tr:
+      title: Kelime Bilgisi Nasıl Çalışılır
+      url: https://docs.google.com/presentation/d/1Nwzxgs4JN2Sbbq781yMe1Gmg64HBbgy7/edit
+    en:
+      title: How to study VOCABULARY_ENG (1)
+      url: https://docs.google.com/presentation/d/1cZV4DCKxsTkjSGMmDtm35nqE69lvLTCq/edit
+  - skill: Writing
+    tr:
+      title: YAZMA Becerisine Nasıl Çalışılır
+      url: https://docs.google.com/presentation/d/1Em5WfJZKZ7p7-b9aDYQzFtLNLsNdC6FM/edit
+    en:
+      title: How to Study WRITING
+      url: https://docs.google.com/presentation/d/18er1Fzfwv1gftpBMfjHgygJOHfwUvcdu/edit
+- id: b2
+  name: Intermediate, Upper-Intermediate & Pre-Advanced
+  cefr: B1–B2
+  skills:
+  - skill: Grammar
+    tr:
+      title: Dilbilgisi Nasıl Çalışılır (B1-B2 Seviyeleri)
+      url: https://docs.google.com/presentation/d/1VoWEYUdNUX1_Z0qBnFoB4xOIssPpuhSy/edit
+    en:
+      title: How to Study Grammar (B1-B2 Levels)
+      url: https://docs.google.com/presentation/d/16Qn6eM_T4A7qo25gLXOYr72cDV_AGC2a/edit
+  - skill: Listening
+    tr:
+      title: Dinleme Becerisi Nasıl Geliştirilir (B1-B2 Seviyeleri)
+      url: https://docs.google.com/presentation/d/1smSLrv-GrzC5d_QfQMtiqTiPQSRN0RlY/edit
+    en:
+      title: How to Study Listening Skill (B1-B2 Levels)
+      url: https://docs.google.com/presentation/d/1ALBbauzWEKwsrdOUHedQje5ngZDUgy5O/edit
+  - skill: Reading
+    tr:
+      title: Okuma Becerisi Nasıl Geliştirilir (B1-B2 Seviyeleri)
+      url: https://docs.google.com/presentation/d/1oWuvVELwa6eTUcqVaIqZNF1HZBFzxmGg/edit
+    en:
+      title: How to Study Reading Skill (B1-B2 Level
+      url: https://docs.google.com/presentation/d/1sV_d4dfBHXl36uEswKpc7RI8qlJYHxRq/edit
+  - skill: Speaking
+    tr:
+      title: Konuşma Becerisi Nasıl Geliştirilir (B1-B2 Seviyeleri)
+      url: https://docs.google.com/presentation/d/1j9UaJvGN-aKREsdNsicAikR6S4d05UNW/edit
+    en:
+      title: How to Study Speaking Skill (B1-B2 Levels)
+      url: https://docs.google.com/presentation/d/1ahpsPwIVnl0EvHmvWGsGI_iSOp3wLYtL/edit
+  - skill: Vocabulary
+    tr:
+      title: Kelime Nasıl Çalışılır (B1-B2 Seviyeleri)
+      url: https://docs.google.com/presentation/d/1gLYz0HObuRJIdJapWPdG1VNi5Yp0Oyil/edit
+    en:
+      title: How to Study Vocabulary (B1-B2 Levels)
+      url: https://docs.google.com/presentation/d/1UJmPf3QvjjQEEQpulbjnddutjWe7hco6/edit
+  - skill: Writing
+    tr:
+      title: Yazma Becerisi Nasıl Geliştirilir (B1-B2 Seviyeleri)
+      url: https://docs.google.com/presentation/d/17OXk12F4TISQxJnosi2F9bwFRVOKwv7-/edit
+    en:
+      title: How to Study Writing Skill (B1-B2 Levels)
+      url: https://docs.google.com/presentation/d/1YY3LyYvyB7oWtNpcrOTiMtmBBLq0lzVg/edit

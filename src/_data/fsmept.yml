@@ -1,0 +1,182 @@
+sections:
+- id: reading
+  name: Reading
+  note: 5 practice sets, each with a passage and an answer key.
+- id: listening
+  name: Listening
+  note: 5 practice sets, each with audio, a question paper and an answer key.
+- id: speaking
+  name: Speaking
+  note: The speaking exam format with an annotated example.
+- id: writing
+  name: Writing
+  note: Essay formats and writing templates.
+sets:
+- section: reading
+  label: Reading 1
+  topic: Mobile Phone Users
+  description: ''
+  files:
+  - kind: doc
+    format: DOC
+    title: Reading passage
+    url: https://drive.google.com/file/d/1L2P-AKnwkhzlf-2PErQmDGYkVjY_lIl3/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1boaLNIgZToo1okVcbyTPyr-xJMV0J6Kj/view
+- section: reading
+  label: Reading 2
+  topic: Muzak
+  description: ''
+  files:
+  - kind: doc
+    format: RTF
+    title: Reading passage
+    url: https://drive.google.com/file/d/1T9SBpayaqXOBDtQAAg2mYNu2RwVdf9Qx/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1rYLN6S2k7PCEWbDVUFiNYGebkKqDH9Kl/view
+- section: reading
+  label: Reading 3
+  topic: Nuclear Weapons
+  description: ''
+  files:
+  - kind: doc
+    format: DOC
+    title: Reading passage
+    url: https://drive.google.com/file/d/1R_PBV93FzDwK0a4fup5p2XIziTm5pskk/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1wFQ3uwp4iyHAGNHHzoSBdy4r0p7udC_a/view
+- section: reading
+  label: Reading 4
+  topic: Saving Sources
+  description: ''
+  files:
+  - kind: doc
+    format: DOC
+    title: Reading passage
+    url: https://drive.google.com/file/d/1wytI6Jokjjb4AWOwfjKPSkKDvCGOBrfp/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1snkx4U4EUdZcGZk-J1gcj3u5PdfqTSJh/view
+- section: reading
+  label: Reading 5
+  topic: Smoking
+  description: ''
+  files:
+  - kind: doc
+    format: DOC
+    title: Reading passage
+    url: https://drive.google.com/file/d/1CyRXVrjxt9XuQrKOngMxm01JHmBNpHuJ/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1eff2P6EZUgkFtqnbP2ROa0k1rznCq0XL/view
+- section: listening
+  label: Listening 1
+  topic: The Forger
+  description: ''
+  files:
+  - kind: audio
+    format: MP3
+    title: 'Audio: The Forger'
+    url: https://drive.google.com/file/d/1rHmTYx4na2hTxhYR5Pwr8ot8TL8l-veP/view
+  - kind: doc
+    format: DOC
+    title: Question paper
+    url: https://drive.google.com/file/d/1Hr_E1377vMLjeyS7Cw5zEaig8oQzV9Hq/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1-_LRMfswvcj6bN5KaquEtZq9n_83-v0K/view
+- section: listening
+  label: Listening 2
+  topic: News Media
+  description: ''
+  files:
+  - kind: audio
+    format: WMA
+    title: 'Audio: News Media'
+    url: https://drive.google.com/file/d/1I7h3bJjqW-PQc-McpaonPUHqAGT-aceE/view
+  - kind: doc
+    format: DOC
+    title: Question paper
+    url: https://drive.google.com/file/d/1-j7ypNpyWF0NYSyrG3yhf5AzCqd7CfMv/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1PBXD58YQx-AAdmY18YEkH3xLxrsEAAvV/view
+- section: listening
+  label: Listening 3
+  topic: Slang
+  description: ''
+  files:
+  - kind: audio
+    format: WMA
+    title: 'Audio: Slang'
+    url: https://drive.google.com/file/d/1fDooADWRCSwW_NBQgqegJ_bYNNw_O12w/view
+  - kind: doc
+    format: DOC
+    title: Question paper
+    url: https://drive.google.com/file/d/10paDy0yIXxerwZSu3Ds_04BURe2H-e8T/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/18-fx6bsneUfoyg3DNzDc4AqN5AS5YZua/view
+- section: listening
+  label: Listening 4
+  topic: Best Places in the US
+  description: ''
+  files:
+  - kind: audio
+    format: MP3
+    title: 'Audio: The Best Places to Live in the US'
+    url: https://drive.google.com/file/d/1-2zC8NBhJGclV6fbXaVaLHR4IL-KxCfc/view
+  - kind: doc
+    format: DOC
+    title: Question paper
+    url: https://drive.google.com/file/d/1F1DBDzvV1teeVwoVFbgzqBlqUOVWfQUa/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1YSsk8Z_srlQ9itOS35_scpgHGvcEeGfM/view
+- section: listening
+  label: Listening 5
+  topic: Museum of Science & Technology
+  description: ''
+  files:
+  - kind: audio
+    format: MP3
+    title: 'Audio: Museum of Science and Technology'
+    url: https://drive.google.com/file/d/12Rh3KAstjV-SbzV-C6gIRIu3ksq5cPTL/view
+  - kind: doc
+    format: DOC
+    title: Question paper
+    url: https://drive.google.com/file/d/1HPx3dFJ6d-QS22H0w1R7Xvu5CbpYeMAR/view
+  - kind: key
+    format: KEY
+    title: Answer key
+    url: https://drive.google.com/file/d/1-Uk0MG5hvdCVOW5iTaCN1YdbeCx_1wVd/view
+- section: speaking
+  label: Speaking
+  topic: Speaking sample
+  description: Speaking format guide with annotated sample responses
+  files:
+  - kind: doc
+    format: PDF
+    title: FSMEPT Exam – Speaking Format & Example
+    url: https://drive.google.com/file/d/1R1jsV2MF9RYL5FVgtvB_5IKdoNBbT1u7/view
+- section: writing
+  label: Writing
+  topic: Essay outlines
+  description: Essay structure, formats and writing templates
+  files:
+  - kind: doc
+    format: PDF
+    title: FSMEPT Exam – Essay Formats
+    url: https://drive.google.com/file/d/1WNjqZlUIOAR-sf4lgo6Us5w1YZ5YcOB6/view

@@ -1,0 +1,66 @@
+# Text about the unit, used on Home, How SASU Works and Appointments.
+# Each block has an English (en) and Turkish (tr) version.
+
+intro:
+  en: To achieve success in university life, it's important not only to attend classes but also to learn effective study techniques and access the right resources and guidance. As the Preparatory Student Academic Support Unit (PREP SASU), our goal is to stand by all our preparatory students during their English learning process and provide them with the support they need in the most effective way.
+  tr: Üniversite yaşamında başarıya ulaşmak için derslere katılmakla birlikte, doğru çalışma tekniklerini öğrenmek, doğru kaynaklara ve rehberliğe ulaşmak önemlidir. Hazırlık Öğrenci Akademik Destek Birimi (PREP SASU) olarak amacımız, tüm hazırlık öğrencilerimizin İngilizce öğrenme süreçlerinde yanlarında olmak ve ihtiyaç duydukları desteği en etkili şekilde sağlamaktır.
+
+mission:
+  en: To support our students' learning processes, develop their academic skills, and help them become more confident, productive individuals who take responsibility for their own learning.
+  tr: Öğrencilerimizin öğrenme süreçlerini desteklemek, akademik becerilerini geliştirmek ve onları daha özgüvenli, üretken, öğrenme sorumluluğunu alan bireyler haline getirmek.
+
+activities:
+  - icon: person
+    en: { title: One-on-One Academic Support, text: "Through personalized consultations and academic support sessions tailored to the individual needs of our students, we make the learning process more effective. You can schedule an appointment through the appointment system on our website." }
+    tr: { title: Bire Bir Akademik Destek, text: "Öğrencilerimizin bireysel ihtiyaçlarına özel olarak sunduğumuz danışmanlık ve akademik destek görüşmeleriyle, öğrenme sürecini daha etkili hale getiriyoruz. Web sitemizdeki randevu sistemi üzerinden randevu oluşturabilirsiniz." }
+    link: appointments.html
+  - icon: workshop
+    en: { title: Academic Workshops, text: "Workshops are organized focusing on different skills and learning strategies. In these sessions, you practice how to improve a specific skill by using various learning strategies taught by our instructors." }
+    tr: { title: Akademik Atölye Çalışmaları, text: "Atölyeler, farklı beceriler ve öğrenme stratejilerine odaklanarak düzenlenmektedir. Bu oturumlarda, öğretmenlerimiz tarafından öğretilen çeşitli öğrenme stratejilerini kullanarak belirli bir beceriyi nasıl geliştirebileceğinizi pratik edersiniz." }
+    link: workshops.html
+  - icon: mic
+    en: { title: Conferences and Seminars, text: "We bring our students together with current knowledge and perspectives on the academic world through conferences and seminars held with expert speakers in their fields." }
+    tr: { title: Konferanslar ve Seminerler, text: "Alanında uzman konuşmacılarla gerçekleştirdiğimiz konferanslar ve seminerlerle öğrencilerimizi akademik dünyaya dair güncel bilgi ve bakış açılarıyla buluşturuyoruz." }
+    link: photo-2025-26.html
+  - icon: slides
+    en: { title: Ready-Made Presentations, text: "We provide ongoing support with presentation materials prepared to support our students' academic development, covering a range of topics." }
+    tr: { title: Hazır Sunumlar, text: "Öğrencilerimizin akademik gelişimine katkı sağlayacak şekilde hazırlanmış, çeşitli konuları kapsayan sunum materyalleriyle her an destek sunuyoruz." }
+    link: how-to-study.html
+  - icon: book
+    en: { title: Resources, text: "We support you in your individual studies with websites, language learning applications, reference books, and our Artificial Intelligence tools." }
+    tr: { title: Kaynaklar, text: "Bireysel çalışmalarınızda kullanılmak üzere web siteleri, dil öğrenme aplikasyonları, kaynak kitaplar ve yapay zeka uygulamalarımızla size destek veriyoruz." }
+    link: useful-links.html
+
+# The four services from the student orientation
+services:
+  - title: Individual support
+    text: A one-to-one meeting for a specific academic challenge you may be facing.
+    link: appointments.html
+    cta: Book a session
+  - title: Peer sessions
+    text: Meet students who studied in the prep program and are now in their departments. Share experiences and ask questions.
+    link: sasu-together-mentorship-program.html
+    cta: SASU Together
+  - title: Workshops
+    text: Workshops on academic skills, learning strategies and techniques, run by our instructors. Details are shared on Google Classroom.
+    link: workshops.html
+    cta: See workshops
+  - title: Resources
+    text: Handouts and presentations on this website, plus the Prep SASU AI Coach.
+    link: how-to-study.html
+    cta: Start studying
+
+notice: This unit does not provide private lessons, tutoring, or one-to-one subject teaching. It complements your classroom instruction but does not replace it.
+
+# Rules for one-to-one appointments (from the student orientation)
+appointmentRules:
+  - Appointments are 20 minutes. Choose the skill you need help with when you book.
+  - If all appointments are fully booked, check this page regularly for new availability.
+  - Choose the topic and time for which you truly need academic support.
+  - These sessions count towards your absence limit. You will be marked absent in the system for the class taking place during that time.
+  - Failure to attend a scheduled appointment without a valid excuse will result in no further support being provided within the module.
+
+apps:
+  appointments: https://script.google.com/a/macros/fsm.edu.tr/s/AKfycbz5kzSOxw1wJsPaEaDoCs0NHFb71auqF9nE4dfpE22SM1A_KeVYG214lRi0mQLrAVNX/exec
+  selfEvaluation: https://script.google.com/a/macros/fsm.edu.tr/s/AKfycbysvA2O9zA8UIYN6P90x0xPnznxcUSpiavQ7ZmQWA_SRpYSgOgKJHSOt20UTpXugGmDhw/exec
+  coach: https://chatgpt.com/g/g-67ff9b7ce9948191af45cad32c64be87-fsmvu-sasu

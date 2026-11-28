@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+permalink: prep-clubs.html
+title: Prep Clubs
+heroTitle: Prep Clubs 2026–27
+heroLead: Clubs and activities beyond the classroom. Join a club to practise your English, meet other students and support each other.
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- from "partials/gallery.njk" import posters -%}
+{% include "partials/hero.njk" %}
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">This year's clubs</p>
+      <h2 class="h2">Club posters</h2>
+      <p class="lead">Days, times and places are on each poster. Tap a poster to see it full size.</p>
+    </div>
+    {{ posters(media, media.clubs2026.albums[0].images, 'clubs', '2026–27 Prep Clubs') }}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid grid-2">
+    <a class="card card-ink" href="photo.html">
+      <span class="ic-tile">{{ icon('camera', 22) }}</span>
+      <h2 class="h3">See club and event photos</h2>
+      <p>Photos from this year's activities.</p>
+      <span class="card-link">Photos {{ icon('arrow', 18) }}</span>
+    </a>
+    <a class="card card-white" href="{{ site.contact.instagramUrl }}" target="_blank" rel="noopener">
+      <span class="ic-tile red">{{ icon('instagram', 22) }}</span>
+      <h2 class="h3">Follow @{{ site.contact.instagram }}</h2>
+      <p>Club announcements and SASU news on Instagram.</p>
+      <span class="card-link">Open Instagram {{ icon('arrow-up-right', 18) }}</span>
+    </a>
+  </div>
+</section>

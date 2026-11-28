@@ -1,0 +1,22 @@
+{#- Standard page header. Set heroTitle / heroLead / heroActions (HTML) in front matter or with {% set %} before including. -#}
+{%- from "partials/icons.njk" import icon -%}
+{%- set current = page.fileSlug + '.html' -%}
+{%- set hi = site.pages | pageInfo(current) -%}
+<section class="page-hero{% if heroClass %} {{ heroClass }}{% endif %}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      {%- if hi %}<span aria-hidden="true">/</span><span>{{ site.groups | groupName(hi.group) }}</span>{% endif %}
+      {%- if hi and hi.parent %}<span aria-hidden="true">/</span><a href="{{ hi.parent.file }}">{{ hi.parent.title }}</a>{% endif %}
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-text">
+        {%- if hi and (hi.tag or hi.parent) %}<p class="eyebrow">{{ hi.tag or hi.parent.tag }}</p>{% endif %}
+        <h1 class="hero-title">{{ heroTitle or title }}</h1>
+        {%- if heroLead %}<p class="lead">{{ heroLead | safe }}</p>{% endif %}
+        {%- if heroActions %}<div class="actions">{{ heroActions | safe }}</div>{% endif %}
+      </div>
+      {%- if heroAside %}<div class="hero-aside">{{ heroAside | safe }}</div>{% endif %}
+    </div>
+  </div>
+</section>

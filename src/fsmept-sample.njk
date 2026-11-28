@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+permalink: fsmept-sample.html
+title: FSMEPT Sample
+heroTitle: FSMEPT study materials
+heroLead: Practice sets in the format of the FSMEPT exam, for every part of the test. Each file opens in Google Drive.
+---
+{%- from "partials/icons.njk" import icon -%}
+{% set heroAside %}
+<div class="card card-white aside-card">
+  <p class="eyebrow">Good to know</p>
+  <p>The FSMEPT exam is at <strong>B2 (Upper-Intermediate)</strong> level. Log in with your FSM account to open the files.</p>
+  <a class="card-link" href="https://prep.fsm.edu.tr/Ingilizce-Hazirlik-Programi---Sinavlar--Ornek-FSMEPT" target="_blank" rel="noopener">Exam information on prep.fsm.edu.tr {{ icon('arrow-up-right', 16) }}</a>
+</div>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight" data-tabs="fsmept">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Exam part">
+      {%- for sec in fsmept.sections %}
+      {%- set n = fsmept.sets | where('section', sec.id) | length %}
+      <button class="tab" role="tab" id="tab-{{ sec.id }}" aria-controls="panel-{{ sec.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-hash="{{ sec.id }}">{{ sec.name }}{% if n > 1 %} <span class="count">{{ n }} sets</span>{% endif %}</button>
+      {%- endfor %}
+    </div>
+    {%- for sec in fsmept.sections %}
+    <div class="tab-panel" role="tabpanel" id="panel-{{ sec.id }}" aria-labelledby="tab-{{ sec.id }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+      <p class="muted" style="margin-bottom:20px">{{ sec.note }}</p>
+      <div class="grid grid-3 sets">
+        {%- for s in fsmept.sets | where('section', sec.id) %}
+        <article class="card card-white set">
+          <div class="set-head"><span class="set-label">{{ s.label }}</span>{% if s.section in ['reading', 'listening'] %}<span class="badge">Set {{ s.label | replace('Reading ', '') | replace('Listening ', '') }}/5</span>{% endif %}</div>
+          <h3>{{ s.topic }}</h3>
+          {%- if s.description %}<p class="muted small">{{ s.description }}</p>{% endif %}
+          <ul class="file-list">
+            {%- for f in s.files %}
+            {%- set ic = {'audio': 'audio', 'key': 'key', 'doc': 'file'}[f.kind] %}
+            <li><a class="file k-{{ f.kind }}" href="{{ f.url }}" target="_blank" rel="noopener">
+              <span class="ic-tile">{{ icon(ic, 18) }}</span>
+              <span class="file-main"><span class="file-title">{{ f.title }}</span><span class="file-meta">{{ f.format }} · Google Drive</span></span>
+              <span class="go">{{ icon('arrow-up-right', 18) }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid grid-2">
+    <a class="card card-ink" href="ai-writing-support.html">
+      <span class="ic-tile">{{ icon('pen', 22) }}</span>
+      <h2 class="h3">Practise the writing part</h2>
+      <p>Get instant feedback on essays from the level-based AI writing bots.</p>
+      <span class="card-link">AI Writing Support {{ icon('arrow', 18) }}</span>
+    </a>
+    <a class="card card-white" href="appointments.html">
+      <span class="ic-tile red">{{ icon('calendar', 22) }}</span>
+      <h2 class="h3">Plan your exam preparation</h2>
+      <p>Book a one-to-one session to talk about your weak skills and a study plan.</p>
+      <span class="card-link">Book a session {{ icon('arrow', 18) }}</span>
+    </a>
+  </div>
+</section>

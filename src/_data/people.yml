@@ -1,0 +1,48 @@
+# SASU team (About us page)
+team:
+  - name: Gizem AKIN
+    initials: GA
+    role: SASU Coordinator
+    education:
+      - "Lisans: Maltepe Üniversitesi"
+      - "Y.Lisans: Bahçeşehir Üniversitesi"
+    office: B207-2
+    email: gakin@fsm.edu.tr
+  - name: Zeynep YEDİKARDAŞ
+    initials: ZY
+    role: SASU & Extracurricular Activities Member
+    education:
+      - "Lisans: Marmara Üniversitesi"
+      - "Y.Lisans: Uluslararası Ahmet Yesevi Üniversitesi"
+    office: B207-2
+    email: zyedikardas@fsm.edu.tr
+
+# SASU Together mentorship program
+mentorship:
+  intro: Faculty students who completed prep (mentors) support current prep students (mentees) through the year.
+  roles:
+    - id: mentor
+      name: Mentor
+      who: Fakülte öğrencileri
+      whoEn: Faculty students
+      page: mentor-sasu-together-mentorship-program.html
+      poster: together-1
+      form: https://docs.google.com/forms/d/e/1FAIpQLScDlMWVDW4-6aPw-c4_MCd-w1RogiBwQkMoq8eA_Hji4yOsEg/viewform
+      posterUrl: https://drive.google.com/file/d/1Whd8lwKK27qtOcViYFdCbt5CMPR29aLx/view
+    - id: mentee
+      name: Mentee
+      who: Hazırlık öğrencileri
+      whoEn: Prep students
+      page: mentee-sasu-together-mentorship-program.html
+      poster: together-2
+      form: https://forms.gle/sDaZXnHEwXCfXFA46
+      posterUrl: https://drive.google.com/file/d/17oIBluCL0yJMXAGt6YQIaiV-uKX-lM-3/view
+  documents:
+    - title: El Kitabı / Handbook
+      format: PDF
+      view: https://drive.google.com/file/d/1Pc3GfXY_MAY3N1pNGDx7ob70hjexVQVF/view
+      download: https://drive.google.com/uc?export=download&id=1Pc3GfXY_MAY3N1pNGDx7ob70hjexVQVF
+    - title: Taahhütname / Agreement
+      format: PDF
+      view: https://drive.google.com/file/d/1R_ZDe6v0DW1FifeV94EJB4sQmTFMMOFE/view
+      download: https://drive.google.com/uc?export=download&id=1R_ZDe6v0DW1FifeV94EJB4sQmTFMMOFE

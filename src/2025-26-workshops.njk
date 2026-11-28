@@ -1,0 +1,49 @@
+---
+layout: layouts/base.njk
+permalink: 2025-26-workshops.html
+title: 2025–26 Workshops
+heroLead: Materials from last year's workshops, grouped by level. Open any file in Google Drive (log in with your FSM account).
+---
+{%- from "partials/icons.njk" import icon, skillIcon -%}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight" data-tabs="ws2025">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Level">
+      {%- for lev in workshops.levels %}
+      <button class="tab" role="tab" id="wtab-{{ loop.index }}" aria-controls="wpanel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ lev.name }}</button>
+      {%- endfor %}
+    </div>
+    {%- for lev in workshops.levels %}
+    <div class="tab-panel" role="tabpanel" id="wpanel-{{ loop.index }}" aria-labelledby="wtab-{{ loop.index }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+      <div class="grid grid-3">
+        {%- for w in lev.workshops %}
+        <article class="card card-white">
+          <div class="skill-top"><span class="ic-tile peri">{{ skillIcon(w.skill, 22) }}</span><div><p class="eyebrow">{{ w.skill }}</p></div></div>
+          <h2 class="h3">{{ w.title }}</h2>
+          <ul class="file-list">
+            {%- for f in w.files %}
+            {%- set kind = 'key' if 'Key' in f.title or 'key' in f.title else ('audio' if 'Audio' in f.title else 'doc') %}
+            <li><a class="file k-{{ kind }}" href="{{ f.url }}" target="_blank" rel="noopener">
+              <span class="ic-tile">{{ icon({'key':'key','audio':'audio','doc':'file'}[kind], 18) }}</span>
+              <span class="file-main"><span class="file-title">{{ f.title }}</span><span class="file-meta">{{ f.url | fileKind }}</span></span>
+              <span class="go">{{ icon('arrow-up-right', 18) }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <a class="archive-card" href="workshops.html">
+      <span class="ac-year display">2026<span class="hl">–</span>27</span>
+      <span class="ac-text"><span class="h3">This year's workshops</span><span class="muted">See the current workshops and the SASU orientation.</span></span>
+      <span class="ev-go">{{ icon('arrow', 20) }}</span>
+    </a>
+  </div>
+</section>

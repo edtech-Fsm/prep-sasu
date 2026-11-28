@@ -1,0 +1,14 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}</loc><lastmod>{{ build.iso | truncate(10, true, '') }}</lastmod><priority>1.0</priority></url>
+  {%- for p in site.pages %}
+  <url><loc>{{ site.url }}{{ p.file }}</loc><lastmod>{{ build.iso | truncate(10, true, '') }}</lastmod></url>
+  {%- for c in p.children or [] %}
+  <url><loc>{{ site.url }}{{ c.file }}</loc><lastmod>{{ build.iso | truncate(10, true, '') }}</lastmod></url>
+  {%- endfor %}
+  {%- endfor %}
+</urlset>

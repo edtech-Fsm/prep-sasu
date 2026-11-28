@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+permalink: photo.html
+title: Photo
+heroTitle: Photos 2026–27
+heroLead: Moments from SASU workshops, talks and events this year.
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- from "partials/gallery.njk" import gallery -%}
+{% set heroActions %}
+<nav class="tabs" aria-label="Year">
+  <a class="tab" href="photo.html" aria-current="page" aria-selected="true">2026–27</a>
+  <a class="tab" href="photo-2025-26.html">2025–26</a>
+</nav>
+{% endset %}
+{% include "partials/hero.njk" %}
+<section class="section-tight">
+  <div class="wrap">
+    {{ gallery(media, media.photo2026.albums, 'p2026', '2026–27') }}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <a class="archive-card" href="photo-2025-26.html">
+      <span class="ac-year display">2025<span class="hl">–</span>26</span>
+      <span class="ac-text"><span class="h3">Last year's photos</span><span class="muted">Conferences, peer sessions, debates and events from 2025–26.</span></span>
+      <span class="ev-go">{{ icon('arrow', 20) }}</span>
+    </a>
+  </div>
+</section>

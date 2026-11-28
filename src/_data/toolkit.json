@@ -1,0 +1,398 @@
+{
+ "FEEDBACK": {
+  "selfAssessment": [
+   {
+    "min": 0,
+    "max": 0,
+    "cls": "low",
+    "title": "Let us begin",
+    "text": "You have not marked any item as Yes yet. Pick two skills to focus on this week and use the strategy cards above."
+   },
+   {
+    "min": 1,
+    "max": 39,
+    "cls": "low",
+    "title": "Getting started",
+    "text": "You are at the start of your journey. Take one item you marked No and turn it into a Yes this week."
+   },
+   {
+    "min": 40,
+    "max": 69,
+    "cls": "mid",
+    "title": "Good progress",
+    "text": "You are over halfway on several skills. Keep practising the items you marked No and check yourself again next week."
+   },
+   {
+    "min": 70,
+    "max": 99,
+    "cls": "high",
+    "title": "Almost there",
+    "text": "Strong work. You are close to being faculty ready. Put your remaining energy into the few items you still marked No."
+   },
+   {
+    "min": 100,
+    "max": 100,
+    "cls": "full",
+    "title": "Fully ready",
+    "text": "Excellent. You feel ready across all areas. Keep your skills warm with regular practice before the semester starts."
+   }
+  ],
+  "weekProgress": [
+   {
+    "min": 0,
+    "max": 0,
+    "cls": "low",
+    "title": "Ready to start",
+    "text": "Tick a week as soon as you finish it. Your progress is saved on this device."
+   },
+   {
+    "min": 1,
+    "max": 39,
+    "cls": "low",
+    "title": "Nice start",
+    "text": "You have begun the plan. Keep your daily routine steady and the weeks will add up."
+   },
+   {
+    "min": 40,
+    "max": 69,
+    "cls": "mid",
+    "title": "Halfway there",
+    "text": "Your consistency is paying off. Keep going and review anything that still feels weak."
+   },
+   {
+    "min": 70,
+    "max": 99,
+    "cls": "high",
+    "title": "Almost done",
+    "text": "You are close to finishing the plan. Finish strong and revisit your weak areas."
+   },
+   {
+    "min": 100,
+    "max": 100,
+    "cls": "full",
+    "title": "Plan complete",
+    "text": "You finished the full plan. Great commitment. Use any time left for a final review."
+   }
+  ]
+ },
+ "G1_SKILLS": [
+  {
+   "icon": "📝",
+   "name": "Grammar",
+   "strat": "20-30 min topic + exercises daily. Write your mistakes in a notebook. Revisit the same error 3 times.",
+   "res": [
+    "Murphy: English Grammar in Use",
+    "Perfect English Grammar",
+    "Test English"
+   ]
+  },
+  {
+   "icon": "📖",
+   "name": "Reading",
+   "strat": "2 texts a day. Focus on speed first, then comprehension. Skim openings. Read questions before the text.",
+   "res": [
+    "British Council Reading",
+    "Readlang",
+    "News in Levels",
+    "More to Read 1-2",
+    "Reader at Work 1-2"
+   ]
+  },
+  {
+   "icon": "✍️",
+   "name": "Writing",
+   "strat": "At least 1 paragraph + 1 essay per week. Share with your teacher or a language partner.",
+   "res": [
+    "Grammarly",
+    "Write & Improve (Cambridge)"
+   ]
+  },
+  {
+   "icon": "🎧",
+   "name": "Listening",
+   "strat": "20-30 min daily: series/podcast/lecture. First listen for meaning, then with transcript.",
+   "res": [
+    "BBC Learning English",
+    "TED-Ed",
+    "EnglishClass101",
+    "6 Minute English"
+   ]
+  },
+  {
+   "icon": "🗣️",
+   "name": "Speaking",
+   "strat": "Read aloud or talk to yourself 5-10 min daily. Practise the shadowing technique.",
+   "res": [
+    "ELSA Speak",
+    "Tandem",
+    "italki"
+   ]
+  },
+  {
+   "icon": "📚",
+   "name": "Vocabulary",
+   "strat": "10 new words a day with flashcards. Use each in a sentence. Review weekly.",
+   "res": [
+    "Quizlet",
+    "Anki",
+    "Vocabulary.com"
+   ]
+  }
+ ],
+ "G1_WEEKS": [
+  [
+   "Diagnostic week: take sample FSMEPT tests, identify weak areas. Start a vocabulary notebook.",
+   "Weak skills clearly identified"
+  ],
+  [
+   "Core Grammar: tense review (simple, continuous, perfect). Daily exercises.",
+   "Increased grammar awareness"
+  ],
+  [
+   "Reading strategies: skimming & scanning, topic sentences, inference. 2 texts/day.",
+   "Reading speed up; accuracy 60%+"
+  ],
+  [
+   "Grammar continued: modals, conditionals, passive voice. Writing: paragraph structure.",
+   "Fluency in paragraph writing"
+  ],
+  [
+   "Listening: note-taking techniques, academic listening. One session per day.",
+   "Listening accuracy 65%+"
+  ],
+  [
+   "Writing: essay structure (intro, body, conclusion). Outline + draft exercises.",
+   "Full essay draft completed"
+  ],
+  [
+   "Speaking: daily conversation practice, pronunciation, fluency exercises.",
+   "Speak on a topic for 2-3 min"
+  ],
+  [
+   "Vocabulary intensive: Academic Word List, collocation study.",
+   "Learn 200+ AWL words"
+  ],
+  [
+   "Full exam simulation: timed mock tests across all skills.",
+   "Sample FSMEPT score recorded"
+  ],
+  [
+   "Review weak areas, consolidate strategies, final preparation.",
+   "Ready for the autumn term"
+  ]
+ ],
+ "G1_RESOURCES": [
+  {
+   "name": "English Grammar in Use",
+   "url": "",
+   "purpose": "Beginner-intermediate grammar (Cambridge UP)"
+  },
+  {
+   "name": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org",
+   "purpose": "All skills, free"
+  },
+  {
+   "name": "BBC Learning English",
+   "url": "https://www.bbc.co.uk/learningenglish",
+   "purpose": "Listening + current language"
+  },
+  {
+   "name": "Write & Improve",
+   "url": "https://writeandimprove.com/",
+   "purpose": "Writing practice, automatic feedback"
+  },
+  {
+   "name": "Quizlet",
+   "url": "https://quizlet.com",
+   "purpose": "Vocabulary flashcards"
+  },
+  {
+   "name": "ELSA Speak",
+   "url": "https://elsaspeak.com",
+   "purpose": "Pronunciation and speaking"
+  },
+  {
+   "name": "Shadowing",
+   "url": "https://shadowing.tech",
+   "purpose": "Pronunciation"
+  },
+  {
+   "name": "News in Levels",
+   "url": "https://newsinlevels.com",
+   "purpose": "Levelled reading + listening"
+  },
+  {
+   "name": "Perfect English Grammar",
+   "url": "https://www.perfect-english-grammar.com",
+   "purpose": "Grammar drills & quizzes"
+  }
+ ],
+ "G1_CHECK": [
+  "Did I study the topics I planned for this week?",
+  "Did I read at least 2 reading texts?",
+  "Did I produce at least 1 piece of writing?",
+  "Did I practise listening for at least 3 days?",
+  "Did I update my vocabulary notebook?",
+  "Did I complete a mock test or exercises?",
+  "Which topics are still weak? What is my priority next week?"
+ ],
+ "G2_SKILLS": [
+  {
+   "icon": "📑",
+   "name": "Academic Reading",
+   "strat": "SQ3R method: Survey, Question, Read, Recite, Review. Take active notes every time you read.",
+   "res": [
+    "JSTOR",
+    "Google Scholar",
+    "EAP Foundation"
+   ]
+  },
+  {
+   "icon": "📝",
+   "name": "Academic Writing",
+   "strat": "Create an outline for every essay. Learn referencing. Use Grammarly in academic mode.",
+   "res": [
+    "Purdue OWL",
+    "RMIT Easy Cite",
+    "Grammarly"
+   ]
+  },
+  {
+   "icon": "📚",
+   "name": "Vocabulary (AWL)",
+   "strat": "Start with AWL Sublist 1. Study in context. Use each word in a sentence, then test yourself.",
+   "res": [
+    "AWL Highlighter",
+    "Quizlet",
+    "Vocabulary.com"
+   ]
+  },
+  {
+   "icon": "🎧",
+   "name": "Lecture Listening",
+   "strat": "Use abbreviations while taking notes. Mark key terms. Listen again afterwards.",
+   "res": [
+    "Coursera (audit)",
+    "Khan Academy",
+    "TED Talks"
+   ]
+  },
+  {
+   "icon": "🎤",
+   "name": "Presentation Speaking",
+   "strat": "Prepare an outline before speaking. Rehearse aloud. Record yourself, listen back, revise.",
+   "res": [
+    "Toastmasters",
+    "Speeko"
+   ]
+  },
+  {
+   "icon": "📐",
+   "name": "Academic Grammar",
+   "strat": "Practise passive voice & formal register. Learn hedging language (may, might, appear to).",
+   "res": [
+    "Practical English Usage",
+    "EAP"
+   ]
+  }
+ ],
+ "G2_WEEKS": [
+  [
+   "Research your first-semester faculty courses. Create a subject-specific word list.",
+   "Target field identified; word list ready"
+  ],
+  [
+   "Academic Reading: journal abstracts & introductions. Cornell note-taking technique.",
+   "Able to take notes from academic texts"
+  ],
+  [
+   "Academic Vocabulary: AWL study. Target 5 words per week.",
+   "Familiar with field words"
+  ],
+  [
+   "Academic Writing I: paragraph structure, topic sentence, evidence & commentary.",
+   "Revising essay structures"
+  ],
+  [
+   "Academic Writing II: essay practice.",
+   "Essay writing practice"
+  ],
+  [
+   "Presentation skills: slide language, academic phrases, Q&A practice.",
+   "Revising speaking PPTs"
+  ],
+  [
+   "Prepare and practise a presentation.",
+   "5-minute presentation practised"
+  ],
+  [
+   "Listening: lecture listening, note-taking. Watch a TED Talk in English.",
+   "Take notes from a video"
+  ],
+  [
+   "Speed & Strategy: academic reading-speed exercises, critical reading.",
+   "Reading speed measured"
+  ],
+  [
+   "General review, focus on weak skills, strategy for Semester 1.",
+   "Strengths & weaknesses clarified"
+  ]
+ ],
+ "G2_RESOURCES": [
+  {
+   "name": "EAP Foundation",
+   "url": "https://www.eapfoundation.com",
+   "purpose": "Academic reading & writing skills"
+  },
+  {
+   "name": "Purdue OWL",
+   "url": "https://owl.purdue.edu",
+   "purpose": "Academic writing, APA/MLA guide"
+  },
+  {
+   "name": "Coursera (Audit)",
+   "url": "https://www.coursera.org",
+   "purpose": "Real academic lectures (free)"
+  },
+  {
+   "name": "JSTOR",
+   "url": "https://www.jstor.org",
+   "purpose": "Academic article reading"
+  },
+  {
+   "name": "Google Scholar",
+   "url": "https://scholar.google.com",
+   "purpose": "Academic article search"
+  },
+  {
+   "name": "Grammarly",
+   "url": "https://www.grammarly.com",
+   "purpose": "Academic writing checker"
+  },
+  {
+   "name": "Write & Improve",
+   "url": "https://writeandimprove.com/",
+   "purpose": "Writing feedback"
+  },
+  {
+   "name": "TED Talks",
+   "url": "https://www.ted.com",
+   "purpose": "Academic listening + presentation models"
+  },
+  {
+   "name": "TED-Ed Lessons",
+   "url": "https://ed.ted.com/lessons",
+   "purpose": "Short academic videos"
+  }
+ ],
+ "G2_YN": [
+  "I can understand the abstract of an academic article.",
+  "I know AWL Sublists 1-2 (120 word families).",
+  "I can write a 5-paragraph essay.",
+  "I can reference sources (basic APA/MLA format).",
+  "I can take notes from a lecture.",
+  "I can give a 5-minute presentation.",
+  "I have learned the key terminology of my own department."
+ ]
+}

@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+permalink: 404.html
+title: Page not found
+eleventyExcludeFromSitemap: true
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section">
+  <div class="wrap state-page">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="hero-title">This page isn't here.</h1>
+    <p class="lead">The link may be old, or the page may have moved. Try searching, or start from one of these.</p>
+    <div class="actions">
+      <button class="btn btn-ink" type="button" data-search-open>{{ icon('search', 18) }} Search the site</button>
+      <a class="btn btn-ghost" href="index.html">{{ icon('home', 18) }} Home</a>
+      <a class="btn btn-red" href="appointments.html">{{ icon('calendar', 18) }} Book a session</a>
+    </div>
+  </div>
+</section>

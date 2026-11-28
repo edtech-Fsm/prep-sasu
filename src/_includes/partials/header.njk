@@ -1,0 +1,70 @@
+{%- from "partials/icons.njk" import icon -%}
+{%- set current = page.fileSlug + '.html' if page.fileSlug else 'index.html' -%}
+{%- set curInfo = site.pages | pageInfo(current) -%}
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Prep SASU home">
+      <span class="brand-mark" aria-hidden="true">SASU<i></i></span>
+      <span class="brand-sub"><b>FSMVU Prep</b><span>Student Academic Support</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul class="nav-list">
+        {%- for g in site.groups %}
+        {%- set items = site.pages | inGroup(g.id) %}
+        <li class="nav-item{% if curInfo and curInfo.group == g.id %} is-current{% endif %}">
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="panel-{{ g.id }}">{{ g.name }}{{ icon('chevron', 16) }}</button>
+          <div class="nav-panel" id="panel-{{ g.id }}" hidden>
+            <p class="nav-panel-blurb">{{ g.blurb }}</p>
+            <ul>
+              {%- for p in items %}
+              <li>
+                <a href="{{ p.file }}"{% if current == p.file %} aria-current="page"{% endif %}>
+                  <span class="np-title">{{ p.title }}{% if p.isNew %} <em class="badge-new">New</em>{% endif %}</span>
+                  <span class="np-desc">{{ p.desc }}</span>
+                </a>
+                {%- if p.children %}
+                <span class="np-children">
+                  {%- for c in p.children %}<a href="{{ c.file }}"{% if current == c.file %} aria-current="page"{% endif %}>{{ c.title }}</a>{% endfor -%}
+                </span>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ul>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-open" type="button" data-search-open aria-label="Search the site (press /)">{{ icon('search') }}<kbd>/</kbd></button>
+      <a class="btn btn-red btn-sm header-cta" href="appointments.html">{{ icon('calendar', 18) }}<span>Book a session</span></a>
+      <button class="icon-btn menu-open" type="button" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">{{ icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden data-menu>
+  <div class="mm-head">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">SASU<i></i></span><span class="sr-only">Prep SASU home</span></a>
+    <button class="icon-btn" type="button" data-menu-close aria-label="Close menu">{{ icon('close') }}</button>
+  </div>
+  <nav class="mm-body" aria-label="All pages">
+    <a class="mm-home{% if current == 'index.html' %} is-current{% endif %}" href="index.html">{{ icon('home', 18) }} Home</a>
+    {%- for g in site.groups %}
+    <section class="mm-group">
+      <h2>{{ g.name }}</h2>
+      <ul>
+        {%- for p in site.pages | inGroup(g.id) %}
+        <li><a href="{{ p.file }}"{% if current == p.file %} aria-current="page"{% endif %}>{{ p.title }}{% if p.isNew %} <em class="badge-new">New</em>{% endif %}</a>
+          {%- if p.children %}<span class="mm-children">{% for c in p.children %}<a href="{{ c.file }}"{% if current == c.file %} aria-current="page"{% endif %}>{{ c.title }}</a>{% endfor %}</span>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </nav>
+  <div class="mm-foot">
+    <a class="btn btn-red" href="appointments.html">{{ icon('calendar', 18) }} Book a session</a>
+    <button class="btn btn-ghost" type="button" data-search-open>{{ icon('search', 18) }} Search</button>
+  </div>
+</div>

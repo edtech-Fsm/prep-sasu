@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+permalink: how-to-study.html
+title: How to Study
+heroLead: Step-by-step presentations for every skill, in Turkish and English. Choose your level, then open the guide you need.
+---
+{%- from "partials/icons.njk" import icon, skillIcon -%}
+{% set heroAside %}
+<div class="card card-white aside-card">
+  <p class="eyebrow">Before you start</p>
+  <p>The guides open in Google Slides. <strong>Log in with your FSM account</strong> to view them.</p>
+  <a class="card-link" href="appointments.html">Need help choosing? Book a session {{ icon('arrow', 16) }}</a>
+</div>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight" data-tabs="study-level">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Choose your level">
+      {%- for lev in studyGuides.levels %}
+      <button class="tab" role="tab" id="tab-{{ lev.id }}" aria-controls="panel-{{ lev.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-hash="{{ lev.id }}">{{ lev.name }} <span class="count">{{ lev.cefr }}</span></button>
+      {%- endfor %}
+    </div>
+    {%- for lev in studyGuides.levels %}
+    <div class="tab-panel" role="tabpanel" id="panel-{{ lev.id }}" aria-labelledby="tab-{{ lev.id }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+      <div class="grid grid-3">
+        {%- for s in lev.skills %}
+        <article class="card card-white skill-card">
+          <div class="skill-top">
+            <span class="ic-tile peri">{{ skillIcon(s.skill, 24) }}</span>
+            <div>
+              <h2 class="h3">{{ s.skill }}</h2>
+              <p class="muted small">{{ lev.cefr }} · 2 guides</p>
+            </div>
+          </div>
+          <ul class="file-list">
+            <li><a class="file k-slides" href="{{ s.tr.url }}" target="_blank" rel="noopener" lang="tr">
+              <span class="ic-tile"><b class="lang-tag">TR</b></span>
+              <span class="file-main"><span class="file-title">{{ s.tr.title }}</span><span class="file-meta">Türkçe · Google Slides</span></span>
+              <span class="go">{{ icon('arrow-up-right', 18) }}</span></a></li>
+            <li><a class="file k-slides" href="{{ s.en.url }}" target="_blank" rel="noopener">
+              <span class="ic-tile"><b class="lang-tag">EN</b></span>
+              <span class="file-main"><span class="file-title">{{ s.en.title | replace('_ENG', '') | replace(' (1)', '') }}</span><span class="file-meta">English · Google Slides</span></span>
+              <span class="go">{{ icon('arrow-up-right', 18) }}</span></a></li>
+          </ul>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <a class="card card-ink" href="ai-sasu-coach.html">
+        <span class="ic-tile">{{ icon('bot', 24) }}</span>
+        <h2 class="h3">Practise with the AI Coach</h2>
+        <p>Turn a guide into practice: ask the coach for exercises on the same skill.</p>
+        <span class="card-link">Open the AI Coach {{ icon('arrow', 18) }}</span>
+      </a>
+      <a class="card card-white" href="useful-links.html">
+        <span class="ic-tile peri">{{ icon('globe', 24) }}</span>
+        <h2 class="h3">Useful websites</h2>
+        <p>Hand-picked sites and apps for speaking, writing, reading and listening.</p>
+        <span class="card-link">See the links {{ icon('arrow', 18) }}</span>
+      </a>
+      <a class="card card-white" href="summer-toolkit.html">
+        <span class="ic-tile red">{{ icon('calendar', 24) }}</span>
+        <h2 class="h3">Make a study plan</h2>
+        <p>Follow a week-by-week plan with the Summer Toolkit.</p>
+        <span class="card-link">Open the toolkit {{ icon('arrow', 18) }}</span>
+      </a>
+    </div>
+  </div>
+</section>

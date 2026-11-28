@@ -1,0 +1,31 @@
+{#- Photo albums with a lightbox. Pass `albums` (list of { caption, images }) and `group` (string). -#}
+{%- macro gallery(media, albums, group, title='') -%}
+{%- for a in albums %}
+<div class="album">
+  {%- if a.caption or albums.length > 1 %}
+  <div class="album-head"><h2>{{ a.caption or ((title + ' · ') if title else '') + 'Album ' + loop.index }}</h2><span class="muted small">{{ a.images | length }} photos</span></div>
+  {%- endif %}
+  <div class="gallery">
+    {%- for im in a.images %}
+    {%- set info = media.images[im.name] %}
+    <figure>
+      <button type="button" data-lightbox="{{ group }}" data-full="assets/img/photos/{{ im.name }}-{{ info.sizes | last }}.webp" data-alt="{{ a.caption or title }} photo {{ loop.index }}" data-caption="{{ a.caption or title }}{{ ' · ' if (a.caption or title) else '' }}{{ loop.index }} of {{ a.images | length }}" aria-label="Open photo {{ loop.index }} of {{ a.images | length }}">
+        {%- set imgHtml %}{% img media, im.name, (a.caption or title) + ' — photo ' + loop.index, '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px' %}{% endset %}{{ imgHtml | safe }}
+      </button>
+    </figure>
+    {%- endfor %}
+  </div>
+</div>
+{%- endfor %}
+{%- endmacro -%}
+
+{%- macro posters(media, images, group, label) -%}
+<div class="posters">
+  {%- for im in images %}
+  {%- set info = media.images[im.name] %}
+  <button type="button" data-lightbox="{{ group }}" data-full="assets/img/photos/{{ im.name }}-{{ info.sizes | last }}.webp" data-alt="{{ label }} poster {{ loop.index }}" data-caption="{{ label }} · {{ loop.index }} of {{ images | length }}" aria-label="Open poster {{ loop.index }}">
+    {%- set imgHtml %}{% img media, im.name, label + ' poster ' + loop.index, '(max-width: 640px) 50vw, 300px' %}{% endset %}{{ imgHtml | safe }}
+  </button>
+  {%- endfor %}
+</div>
+{%- endmacro -%}

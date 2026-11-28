@@ -1,0 +1,90 @@
+---
+layout: layouts/base.njk
+permalink: ai-writing-support.html
+title: AI Writing Support
+heroTitle: Your personal AI writing coach, 24/7.
+heroLead: Practise writing at your own level, get instant feedback, and improve before your exam — with a coach built around your writing booklets and rubrics.
+---
+{%- from "partials/icons.njk" import icon -%}
+{% set heroActions %}
+<a class="btn btn-ink" href="#bots">{{ icon('pen', 18) }} Choose your bot</a>
+<a class="btn btn-ghost" href="#level-guide">Which level am I?</a>
+{% endset %}
+{% set heroAside %}
+<div class="card card-ink stat-card">
+  <p class="stat"><b>{{ writingBots.bots | length }}</b> level-based bots</p>
+  <p>Scan a QR code or tap a button to start instantly. Developed by CMDU and the AI & EdTech unit.</p>
+</div>
+{% endset %}
+{% include "partials/hero.njk" %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="sr-only">How to get started</h2>
+    <ol class="steps">
+      {%- for s in writingBots.steps %}
+      <li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="bots">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Choose your bot</p>
+      <h2 class="h2">Select your writing level</h2>
+      <p class="lead">Each bot is tailored to a specific level. Pick the one that matches your class.</p>
+    </div>
+    <div class="bots">
+      {%- for b in writingBots.bots %}
+      <article class="card card-white bot" id="{{ b.id }}">
+        <div class="bot-main">
+          <div class="bot-tags"><span class="badge badge-peri">{{ b.level }}</span><span class="badge">{{ b.cefr }}</span></div>
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+          <div class="card-foot">
+            <a class="btn btn-ink btn-sm" href="{{ b.url }}" target="_blank" rel="noopener">Open bot {{ icon('arrow-up-right', 16) }}</a>
+            <span class="muted small">{{ icon('qr', 16) }} or scan with your phone</span>
+          </div>
+        </div>
+        <div class="qr" aria-label="QR code for {{ b.title }}" role="img">{% include "qr/" + b.id + ".svg" %}</div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper2" id="level-guide">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Level guide</p>
+      <h2 class="h2">Not sure which bot is yours?</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Focus</th><th scope="col">Typical class</th><th scope="col"><span class="sr-only">Link</span></th></tr></thead>
+        <tbody>
+          {%- for b in writingBots.bots %}
+          <tr><th scope="row" style="text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink);background:none">{{ b.level }}</th><td>{{ b.focus }}</td><td>{{ b.class }} / {{ b.cefr }}</td><td><a href="{{ b.url }}" target="_blank" rel="noopener">Open ↗</a></td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq-grid">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2">Frequently asked questions</h2>
+      <p class="muted">Developed in collaboration with CMDU and AI & EdTech. For support, contact your instructor. All bots are powered by ChatGPT (OpenAI).</p>
+    </div>
+    <div>
+      {%- for f in writingBots.faq %}
+      <details class="acc"{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div class="acc-body"><p>{{ f.a }}</p></div></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

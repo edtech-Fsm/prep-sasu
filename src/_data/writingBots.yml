@@ -1,0 +1,64 @@
+# AI Writing Support bots. Developed in collaboration with CMDU & AI&EdTech.
+bots:
+  - id: elementary
+    level: Elementary
+    cefr: A1–A2
+    class: Elem
+    focus: Simple sentences & booklet tasks
+    title: Elementary Writing Booklet Coach
+    text: Build foundational writing skills with simple sentences, basic vocabulary, and guided exercises matched to your booklet activities.
+    url: https://chatgpt.com/g/g-69e604076e2c8191833400fc529599a8-elementary-writing-booklet-coach
+  - id: pre-intermediate
+    level: Pre-Intermediate
+    cefr: A2–B1
+    class: Pre
+    focus: Paragraph structure basics
+    title: Pre-Intermediate Writing Coach
+    text: Develop your writing with guided paragraph practice, connecting ideas clearly, and expanding your sentence variety.
+    url: https://chatgpt.com/g/g-69e6057b82e8819192cbd560e42d649b-pre-intermediate-writing-coach
+  - id: intermediate-paragraph
+    level: Intermediate · Paragraph
+    cefr: B1
+    class: Int
+    focus: Single well-developed paragraphs
+    title: Intermediate Writing Coach — Paragraph
+    text: Master well-structured paragraphs with clear topic sentences, supporting details, and strong concluding thoughts.
+    url: https://chatgpt.com/g/g-69e6065856cc81918fee97f84883b553-intermediate-writing-coach-paragraph
+  - id: intermediate-essay
+    level: Intermediate · Essay
+    cefr: B1+
+    class: Int
+    focus: Multi-paragraph essay writing
+    title: Intermediate Writing Coach — Essay
+    text: Learn to write full multi-paragraph essays with an introduction, body paragraphs, and a well-crafted conclusion.
+    url: https://chatgpt.com/g/g-69e6070133fc81918421150a4cc95840-intermediate-writing-coach-essay
+  - id: upper-intermediate
+    level: Upper-Intermediate
+    cefr: B2
+    class: Upper
+    focus: Academic essays & advanced style
+    title: Upper-Intermediate Essay Writing Coach
+    text: Refine sophisticated argumentation, academic tone, cohesion, and advanced vocabulary in longer essay formats.
+    url: https://chatgpt.com/g/g-69e607bcad588191820b873f9fff2a1a-upper-intermediate-writing-coach
+
+steps:
+  - title: Find your level
+    text: Check the level guide and pick the bot that matches your class.
+  - title: Scan or click
+    text: Scan the QR code with your phone camera, or tap "Open bot" on a computer.
+  - title: Start writing
+    text: The bot gives you a topic, guides you step by step, and gives feedback.
+  - title: Revise & improve
+    text: Use the feedback to rewrite, and keep practising until your exam.
+
+faq:
+  - q: Do I need a ChatGPT account to use these bots?
+    a: You may need a free ChatGPT account to start a conversation with the bot. Creating one is free at chatgpt.com and only takes a minute.
+  - q: Can I use the bot on my phone?
+    a: Yes. Scan the QR code with your phone camera and it opens directly in your browser, or in the ChatGPT app if you have it installed.
+  - q: How does the bot give feedback?
+    a: You write your response to the prompt the bot gives you, then the bot reviews it and explains what was good, what to improve, and how. You can then revise and submit again.
+  - q: Which bot should I use if I am in the Intermediate class?
+    a: There are two Intermediate bots, one for paragraph writing and one for full essays. Your teacher will tell you which one to use. If you're unsure, check the level guide or ask your teacher.
+  - q: Is my writing stored or shared?
+    a: These bots run on ChatGPT's platform, so your conversations are covered by OpenAI's privacy policy. Avoid including personal information beyond your writing practice.

@@ -1,26 +1,44 @@
 # FSMVU Prep SASU website
 
-A standalone copy of https://sites.google.com/fsm.edu.tr/sasu, ready to host on your own domain.
-It was copied from the live Google Site on 28 November 2026.
+The website of the Preparatory Student Academic Support Unit (Prep SASU), Fatih Sultan Mehmet Vakıf University.
 
-## What's inside
+- Live site: https://edtech-fsm.github.io/prep-sasu/
+- Built with [Eleventy](https://www.11ty.dev/) and published by GitHub Actions on every change to `main`.
+- Installable as an app (Progressive Web App) and works offline for pages a student has opened before.
 
-| Path | What it is |
+## Changing content (no coding needed)
+
+Most content lives in simple lists in `src/_data/`. Open a file on GitHub, click the pencil icon, edit, and commit. The site rebuilds itself in about a minute.
+
+| What you want to change | File |
 | --- | --- |
-| `index.html` and the other `*.html` files | One file per page (19 pages). File names match the Google Sites page addresses. |
-| `embed/` | Your original custom page code, unchanged except that links point to the new pages and the two SASU Together posters load from `assets/img`. To change one of these pages, edit its file here. |
-| `assets/sasu-nav.js` | The purple top bar: page links, "More" menu, search, and the phone menu. Add or rename pages in the `PAGES` list at the top of this file. |
-| `assets/sites.css`, `assets/carousel.js` | The Google Sites look (banners, buttons, photo carousels) for the pages built with standard Google Sites blocks. |
-| `assets/img/` | All photos, posters and the header image. |
-| `manifest.webmanifest`, `assets/icon*` | App name and icons, used when the site becomes an installable app. |
-| `redirects.json` | Old Google Sites address → new file, for setting up redirects. |
+| Page names, descriptions, menu order | `src/_data/site.json` |
+| Office, e-mail, Instagram, mission and activity texts (EN/TR), appointment rules, booking/self-evaluation/AI Coach links | `src/_data/unit.yml` |
+| How to Study slides (Turkish + English per skill and level) | `src/_data/studyGuides.yml` |
+| Useful Links | `src/_data/usefulLinks.yml` |
+| FSMEPT practice sets and files | `src/_data/fsmept.yml` |
+| Workshop materials | `src/_data/workshops.yml` |
+| AI writing bots, steps and FAQ | `src/_data/writingBots.yml` |
+| Team (About us), SASU Together documents and forms | `src/_data/people.yml` |
+| Summer Toolkit plans, strategies, resources and feedback messages | `src/_data/toolkit.json` |
+| Photo albums and captions | `src/_data/media.yml` (images in `src/assets/img/photos/`) |
 
-## Pages that still run on Google
+Page layouts are in `src/*.njk`, shared parts (header, footer, search) in `src/_includes/`, styles in `src/assets/css/main.css`, scripts in `src/assets/js/`.
 
-- **Appointments** and **Weekly Self-Evaluation** embed the same Google Apps Script apps as the Google Site, so bookings and answers keep going to the same place.
-- Buttons on **How to Study** and **2025-26 Workshops** open the same Google Drive files. They keep their current sharing settings.
+## Running it on your computer
 
-## Putting it online
+```
+npm install
+npm start
+```
 
-Upload the whole folder (not the folder above it) to any static host: GitHub Pages, Netlify, Cloudflare Pages, or the university web server.
-Then add your domain in the host's settings and create the DNS record the host gives you at your domain seller.
+Then open http://localhost:8080.
+
+## Google tools used by the site
+
+- **Appointments** and **Weekly Self-Evaluation** embed Google Apps Script web apps. Their links are in `src/_data/unit.yml`.
+- Study guides, exam files and workshop materials open in Google Drive with their own sharing settings (FSM login).
+
+## History
+
+The original Google Sites version (copied on 28 November 2026) is kept in the root of this repository and under the git tag `google-sites-copy`.
