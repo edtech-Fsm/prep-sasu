@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 219, 226, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-50px) rotate(360deg); }
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 40px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-section {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--section-color);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-section:hover::before {
+            height: 8px;
+        }
+        
+        .skill-section:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .speaking {
+            --section-color: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+        
+        .writing {
+            --section-color: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+        
+        .reading {
+            --section-color: linear-gradient(135deg, #45b7d1, #2196f3);
+        }
+        
+        .listening {
+            --section-color: linear-gradient(135deg, #96ceb4, #8bc34a);
+        }
+        
+        .speaking::before { background: linear-gradient(135deg, #ff6b6b, #ee5a52); }
+        .writing::before { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .reading::before { background: linear-gradient(135deg, #45b7d1, #2196f3); }
+        .listening::before { background: linear-gradient(135deg, #96ceb4, #8bc34a); }
+        
+        .skill-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .speaking .icon { 
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+        .writing .icon { 
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+        .reading .icon { 
+            background: linear-gradient(135deg, #45b7d1, #2196f3);
+        }
+        .listening .icon { 
+            background: linear-gradient(135deg, #96ceb4, #8bc34a);
+        }
+        
+        .link-list {
+            list-style: none;
+        }
+        
+        .link-list li {
+            margin-bottom: 12px;
+        }
+        
+        .link-list a {
+            display: block;
+            padding: 15px 20px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 4px solid transparent;
+            word-break: break-all;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .link-list a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .link-list a:hover::before {
+            left: 100%;
+        }
+        
+        .speaking a:hover { 
+            background: linear-gradient(145deg, #ffe0e0, #ffcccb);
+            border-left-color: #ff6b6b;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+        
+        .writing a:hover { 
+            background: linear-gradient(145deg, #e0f7f5, #b2dfdb);
+            border-left-color: #4ecdc4;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+        }
+        
+        .reading a:hover { 
+            background: linear-gradient(145deg, #e6f3ff, #bbdefb);
+            border-left-color: #45b7d1;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(69, 183, 209, 0.3);
+        }
+        
+        .listening a:hover { 
+            background: linear-gradient(145deg, #e8f5e8, #c8e6c9);
+            border-left-color: #96ceb4;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(150, 206, 180, 0.3);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '✨';
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px 15px;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .skill-section {
+                padding: 20px;
+            }
+            
+            .skill-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 English Learning Resources</h1>
+            <p>İngilizcenizi geliştirmenize ve pratik yapmanıza yardımcı olacak web siteleri</p>
+
+        </div>
+        
+        <div class="content">
+            <div class="skill-section speaking">
+                <h2>
+                    <div class="icon">🗣️</div>
+                    Speaking Practice
+                </h2>
+                <ul class="link-list">
+                    <li><a href="https://learnenglish.britishcouncil.org/skills/speaking" target="_blank">British Council - Speaking Skill</a></li>
+                    <li><a href="https://app.smalltalk2.me/" target="_blank">SmallTalk2.me</a></li>
+                    <li><a href="https://www.bbc.co.uk/learningenglish" target="_blank">BBC Learning English</a></li>
+                    <li><a href="https://www.conversationexchange.com/index.php?lg=en" target="_blank">Conversation Exchange</a></li>
+                    <li><a href="https://speechyard.com/" target="_blank">SpeechYard</a></li>
+                    <li><a href="https://callannie.ai/" target="_blank">Call Annie AI</a></li>
+                    <li><a href="https://www.speakandimprove.com" target="_blank">Speak and Improve</a></li>
+                    <li><a href="https://gliglish.com/" target="_blank">Gliglish</a></li>
+                </ul>
+            </div>
+            
+            <div class="skill-section writing">
+                <h2>
+                    <div class="icon">✍️</div>
+                    Writing Practice
+                </h2>
+                <ul class="link-list">
+                    <li><a href="https://learnenglish.britishcouncil.org/skills/writing" target="_blank">British Council - Writing Skills</a></li>
+                    <li><a href="https://www.bbc.co.uk/learningenglish" target="_blank">BBC Learning English</a></li>
+                    <li><a href="https://www.grammarly.com/" target="_blank">Grammarly</a></li>
+                    <li><a href="https://owl.purdue.edu/owl/" target="_blank">Purdue OWL</a></li>
+                    <li><a href="https://www.readwritethink.org/" target="_blank">ReadWriteThink</a></li>
+                    <li><a href="https://hemingwayapp.com/" target="_blank">Hemingway Editor</a></li>
+                    <li><a href="https://www.dailypage.co/" target="_blank">Daily Page</a></li>
+                </ul>
+            </div>
+            
+            <div class="skill-section reading">
+                <h2>
+                    <div class="icon">📚</div>
+                    Reading Practice
+                </h2>
+                <ul class="link-list">
+                    <li><a href="https://test-english.com/" target="_blank">Test English</a></li>
+                    <li><a href="https://learnenglish.britishcouncil.org/skills/reading" target="_blank">British Council - Reading Skills</a></li>
+                    <li><a href="https://learningenglish.voanews.com/" target="_blank">VOA Learning English</a></li>
+                    <li><a href="https://www.newsinlevels.com/" target="_blank">News in Levels</a></li>
+                    <li><a href="https://www.bbc.co.uk/learningenglish" target="_blank">BBC Learning English</a></li>
+                    <li><a href="https://www.smithsonianmag.com/category/teachers/" target="_blank">Smithsonian Magazine</a></li>
+                    <li><a href="https://www.gutenberg.org/" target="_blank">Project Gutenberg</a></li>
+                    <li><a href="https://www.nytimes.com/international/" target="_blank">NY Times International</a></li>
+                    <li><a href="https://www.scientificamerican.com/" target="_blank">Scientific American</a></li>
+                    <li><a href="https://breakingnewsenglish.com/" target="_blank">Breaking News English</a></li>
+                </ul>
+            </div>
+            
+            <div class="skill-section listening">
+                <h2>
+                    <div class="icon">👂</div>
+                    Listening Practice
+                </h2>
+                <ul class="link-list">
+                    <li><a href="https://www.youtube.com/c/LearnEnglishWithTVSeries" target="_blank">Learn English With TV Series</a></li>
+                    <li><a href="https://test-english.com/" target="_blank">Test English</a></li>
+                    <li><a href="https://learnenglish.britishcouncil.org/skills/listening" target="_blank">British Council - Listening Skill</a></li>
+                    <li><a href="https://learningenglish.voanews.com/" target="_blank">VOA Learning English</a></li>
+                    <li><a href="https://www.bbc.co.uk/learningenglish" target="_blank">BBC Learning English</a></li>
+                    <li><a href="https://www.esl-lab.com/" target="_blank">ESL Lab</a></li>
+                    <li><a href="https://lyricstraining.com/" target="_blank">Lyrics Training</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Practice a little bit every day for the best results! Regular practice is key to improvement.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FSMEPT – Exam Format Study Materials | Prep SASU</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:     #0d2b4a;
+      --mid:    #0f3460;
+      --white:  #fff;
+      --card:   #ffffff;
+      --border: rgba(255,255,255,0.12);
+      --muted:  #5a6a7a;
+      --r:      11px;
+      /* section colours */
+      --read:   #1e5190;
+      --listen: #2e7d32;
+      --speak:  #b35a00;
+      --write:  #7b1fa2;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+      background: linear-gradient(150deg, var(--bg) 0%, var(--mid) 100%);
+      min-height: 100vh; color: #fff; overflow-x: hidden;
+    }
+
+    /* ── Header ──────────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 300;
+      height: 52px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(13,43,74,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: .95rem; font-weight: 700; }
+    .logo em { font-style: normal; color: #e8a020; }
+    .crumb {
+      font-size: .73rem; color: rgba(255,255,255,.4);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .crumb b { color: rgba(255,255,255,.75); font-weight: 600; }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero {
+      text-align: center; padding: 52px 20px 36px;
+    }
+    .pill {
+      display: inline-block; margin-bottom: 12px;
+      font-size: .69rem; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: #e8a020;
+      padding: 3px 11px; border-radius: 20px;
+      border: 1px solid rgba(232,160,32,.28);
+      background: rgba(232,160,32,.07);
+    }
+    .hero h1 {
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      font-weight: 800; line-height: 1.25; margin-bottom: 10px;
+    }
+    .hero h1 em { font-style: normal; color: #e8a020; }
+    .hero p {
+      font-size: .85rem; color: rgba(255,255,255,.5);
+      max-width: 460px; margin: 0 auto 18px; line-height: 1.6;
+    }
+    .cue {
+      font-size: .73rem; color: rgba(255,255,255,.28);
+      display: inline-flex; align-items: center; gap: 5px;
+      animation: bob 1.8s ease-in-out infinite;
+    }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+    /* ── Section tabs (legend) ───────────────────────────── */
+    .legend {
+      display: flex; justify-content: center; gap: 10px;
+      flex-wrap: wrap; padding: 0 20px 28px;
+    }
+    .leg {
+      display: flex; align-items: center; gap: 5px;
+      font-size: .71rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 8px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Scroll section ──────────────────────────────────── */
+    #ss { position: relative; height: 500vh; }
+
+    #sw {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+    }
+
+    /* ── Cards outer ─────────────────────────────────────── */
+    #co {
+      position: relative;
+      width: min(540px, 95vw);
+      height: min(420px, 68vh);
+      perspective: 1200px;
+    }
+
+    /* ── Card base ───────────────────────────────────────── */
+    .fc {
+      position: absolute; inset: 0;
+      will-change: transform, filter;
+      background: var(--card);
+      border-radius: var(--r);
+      border: 1px solid rgba(0,0,0,.07);
+      backface-visibility: hidden;
+      overflow: hidden;
+      color: #1a1a2e;
+      display: flex; flex-direction: column;
+    }
+
+    /* card top bar */
+    .ct {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 14px 8px;
+      border-bottom: 1px solid rgba(0,0,0,.07);
+      flex-shrink: 0;
+    }
+    .ct-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ct-section {
+      font-size: .67rem; font-weight: 700; letter-spacing: 1.1px;
+      text-transform: uppercase; opacity: .5;
+    }
+    .ct-title { font-size: .9rem; font-weight: 700; flex: 1; }
+    .ct-num {
+      font-size: .7rem; font-weight: 700;
+      color: rgba(0,0,0,.22); white-space: nowrap;
+    }
+
+    /* card subtitle */
+    .csub {
+      padding: 5px 14px 0;
+      font-size: .73rem; color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* file list */
+    .fl {
+      flex: 1; overflow-y: auto; padding: 6px 10px 8px;
+    }
+    .fl::-webkit-scrollbar { width: 3px; }
+    .fl::-webkit-scrollbar-thumb { background: rgba(0,0,0,.1); border-radius: 4px; }
+
+    /* group label */
+    .fg {
+      font-size: .65rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: rgba(0,0,0,.3);
+      padding: 6px 6px 3px;
+    }
+
+    /* file item */
+    .fi {
+      display: flex; align-items: center; gap: 9px;
+      padding: 7px 8px; border-radius: 7px; margin-bottom: 2px;
+      text-decoration: none; color: #1a1a2e;
+      border: 1px solid transparent;
+      transition: background .13s, border-color .13s;
+    }
+    .fi:hover {
+      background: #eef4fd; border-color: rgba(46,125,214,.22);
+    }
+    .fi:active { background: #ddeafb; }
+
+    /* file type badge */
+    .ft {
+      font-size: .58rem; font-weight: 800; letter-spacing: .5px;
+      padding: 2px 5px; border-radius: 4px;
+      flex-shrink: 0; min-width: 34px; text-align: center;
+    }
+    .ft-doc  { background: #dbeafe; color: #1d4ed8; }
+    .ft-pdf  { background: #fee2e2; color: #b91c1c; }
+    .ft-mp3  { background: #d1fae5; color: #065f46; }
+    .ft-wma  { background: #ccfbf1; color: #0f766e; }
+    .ft-rtf  { background: #fef3c7; color: #92400e; }
+    .ft-key  { background: #f3e8fd; color: #6b21a8; }
+
+    .fi-name {
+      flex: 1; font-size: .8rem; font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fi-arr {
+      flex-shrink: 0; opacity: 0; transition: opacity .13s;
+      color: #2e7dd6;
+    }
+    .fi:hover .fi-arr { opacity: 1; }
+    .fi-arr svg { width: 13px; height: 13px; display: block; }
+
+    /* ── Counter + progress ──────────────────────────────── */
+    .prog-row {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .prog-counter {
+      font-size: .78rem; font-weight: 700;
+      color: rgba(255,255,255,.5); letter-spacing: .5px;
+      min-width: 42px; text-align: center;
+    }
+    .prog-bar-wrap {
+      width: 120px; height: 3px; background: rgba(255,255,255,.15);
+      border-radius: 2px; overflow: hidden;
+    }
+    .prog-bar {
+      height: 100%; background: #e8a020;
+      border-radius: 2px; transition: width .25s;
+      width: 8.33%; /* 1/12 */
+    }
+    .prog-label {
+      font-size: .73rem; color: rgba(255,255,255,.35);
+    }
+
+    /* ── Outro ───────────────────────────────────────────── */
+    .outro {
+      text-align: center; padding: 60px 20px 80px;
+    }
+    .outro h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .outro p { font-size: .84rem; color: rgba(255,255,255,.45); margin-bottom: 24px; }
+    .btn-all {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 26px; border-radius: 9px;
+      background: #e8a020; color: #1a3a5c;
+      font-size: .88rem; font-weight: 700; text-decoration: none;
+      box-shadow: 0 5px 18px rgba(232,160,32,.28);
+      transition: opacity .18s, transform .13s;
+    }
+    .btn-all:hover { opacity: .88; transform: scale(1.03); }
+    .btn-all svg { width: 15px; height: 15px; }
+
+    footer {
+      background: rgba(0,0,0,.18); border-top: 1px solid var(--border);
+      text-align: center; padding: 14px;
+      font-size: .71rem; color: rgba(255,255,255,.28);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Prep <em>&nbsp;SASU</em></div>
+</header>
+
+<div class="hero">
+  <div class="pill">Appointments · FSMEPT Exam Format</div>
+  <h1>FSMEPT <em>Study Materials</em></h1>
+  <p>Scroll through each practice set. Click any file to open it directly in Google Drive.</p>
+  <div class="cue">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <polyline points="19 12 12 19 5 12"/>
+    </svg>
+    Scroll to flip through cards
+  </div>
+</div>
+
+<!-- colour legend -->
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:#1e5190"></div> Reading (5 sets)</div>
+  <div class="leg"><div class="leg-dot" style="background:#2e7d32"></div> Listening (5 sets)</div>
+  <div class="leg"><div class="leg-dot" style="background:#b35a00"></div> Speaking</div>
+  <div class="leg"><div class="leg-dot" style="background:#7b1fa2"></div> Writing</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCROLL SECTION  — 12 flip cards
+     Cards are ordered bottom → top (last index = bottom of stack)
+     ═══════════════════════════════════════════════ -->
+<section id="ss">
+  <div id="sw">
+    <div id="co">
+
+      <!-- ░░░ CARD 11 · Writing (deepest in stack) ░░░ -->
+      <div class="fc" id="c11" data-index="11">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--write)"></div>
+          <div class="ct-section">Writing</div>
+          <div class="ct-title">FSMEPT Writing – Essay Outlines</div>
+          <div class="ct-num">12 / 12</div>
+        </div>
+        <div class="csub">Essay structure, formats &amp; writing templates</div>
+        <div class="fl">
+          <a class="fi" href="https://drive.google.com/file/d/1WNjqZlUIOAR-sf4lgo6Us5w1YZ5YcOB6/view" target="_blank" rel="noopener">
+            <span class="ft ft-pdf">PDF</span>
+            <span class="fi-name">FSMEPT Exam – Essay Formats</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 10 · Speaking ░░░ -->
+      <div class="fc" id="c10" data-index="10">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--speak)"></div>
+          <div class="ct-section">Speaking</div>
+          <div class="ct-title">FSMEPT Speaking Sample</div>
+          <div class="ct-num">11 / 12</div>
+        </div>
+        <div class="csub">Speaking format guide with annotated sample responses</div>
+        <div class="fl">
+          <a class="fi" href="https://drive.google.com/file/d/1R1jsV2MF9RYL5FVgtvB_5IKdoNBbT1u7/view" target="_blank" rel="noopener">
+            <span class="ft ft-pdf">PDF</span>
+            <span class="fi-name">FSMEPT Exam – Speaking Format &amp; Example</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 9 · Listening 5 ░░░ -->
+      <div class="fc" id="c9" data-index="9">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--listen)"></div>
+          <div class="ct-section">Listening</div>
+          <div class="ct-title">Listening 5 · Museum of Science &amp; Technology</div>
+          <div class="ct-num">10 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Audio</div>
+          <a class="fi" href="https://drive.google.com/file/d/12Rh3KAstjV-SbzV-C6gIRIu3ksq5cPTL/view" target="_blank" rel="noopener">
+            <span class="ft ft-mp3">MP3</span>
+            <span class="fi-name">Museum of Science and Technology</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Documents</div>
+          <a class="fi" href="https://drive.google.com/file/d/1HPx3dFJ6d-QS22H0w1R7Xvu5CbpYeMAR/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT LISTENING 5 – Museum of Science and Tech</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <a class="fi" href="https://drive.google.com/file/d/1-Uk0MG5hvdCVOW5iTaCN1YdbeCx_1wVd/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT LISTENING 5 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 8 · Listening 4 ░░░ -->
+      <div class="fc" id="c8" data-index="8">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--listen)"></div>
+          <div class="ct-section">Listening</div>
+          <div class="ct-title">Listening 4 · Best Places in the US</div>
+          <div class="ct-num">09 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Audio</div>
+          <a class="fi" href="https://drive.google.com/file/d/1-2zC8NBhJGclV6fbXaVaLHR4IL-KxCfc/view" target="_blank" rel="noopener">
+            <span class="ft ft-mp3">MP3</span>
+            <span class="fi-name">The Best Places to Live in the US</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Documents</div>
+          <a class="fi" href="https://drive.google.com/file/d/1F1DBDzvV1teeVwoVFbgzqBlqUOVWfQUa/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT LISTENING 4 – Best Places in the US</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <a class="fi" href="https://drive.google.com/file/d/1YSsk8Z_srlQ9itOS35_scpgHGvcEeGfM/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT LISTENING 4 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 7 · Listening 3 ░░░ -->
+      <div class="fc" id="c7" data-index="7">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--listen)"></div>
+          <div class="ct-section">Listening</div>
+          <div class="ct-title">Listening 3 · Slang</div>
+          <div class="ct-num">08 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Audio</div>
+          <a class="fi" href="https://drive.google.com/file/d/1fDooADWRCSwW_NBQgqegJ_bYNNw_O12w/view" target="_blank" rel="noopener">
+            <span class="ft ft-wma">WMA</span>
+            <span class="fi-name">Slang</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Documents</div>
+          <a class="fi" href="https://drive.google.com/file/d/10paDy0yIXxerwZSu3Ds_04BURe2H-e8T/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT LISTENING 3 – Slang</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <a class="fi" href="https://drive.google.com/file/d/18-fx6bsneUfoyg3DNzDc4AqN5AS5YZua/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT LISTENING 3 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 6 · Listening 2 ░░░ -->
+      <div class="fc" id="c6" data-index="6">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--listen)"></div>
+          <div class="ct-section">Listening</div>
+          <div class="ct-title">Listening 2 · News Media</div>
+          <div class="ct-num">07 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Audio</div>
+          <a class="fi" href="https://drive.google.com/file/d/1I7h3bJjqW-PQc-McpaonPUHqAGT-aceE/view" target="_blank" rel="noopener">
+            <span class="ft ft-wma">WMA</span>
+            <span class="fi-name">News Media</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Documents</div>
+          <a class="fi" href="https://drive.google.com/file/d/1-j7ypNpyWF0NYSyrG3yhf5AzCqd7CfMv/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT LISTENING 2 – News Media</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <a class="fi" href="https://drive.google.com/file/d/1PBXD58YQx-AAdmY18YEkH3xLxrsEAAvV/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT LISTENING 2 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 5 · Listening 1 ░░░ -->
+      <div class="fc" id="c5" data-index="5">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--listen)"></div>
+          <div class="ct-section">Listening</div>
+          <div class="ct-title">Listening 1 · The Forger</div>
+          <div class="ct-num">06 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Audio</div>
+          <a class="fi" href="https://drive.google.com/file/d/1rHmTYx4na2hTxhYR5Pwr8ot8TL8l-veP/view" target="_blank" rel="noopener">
+            <span class="ft ft-mp3">MP3</span>
+            <span class="fi-name">The Forger</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Documents</div>
+          <a class="fi" href="https://drive.google.com/file/d/1Hr_E1377vMLjeyS7Cw5zEaig8oQzV9Hq/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT LISTENING 1 – The Forger</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <a class="fi" href="https://drive.google.com/file/d/1-_LRMfswvcj6bN5KaquEtZq9n_83-v0K/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT LISTENING 1 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 4 · Reading 5 ░░░ -->
+      <div class="fc" id="c4" data-index="4">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--read)"></div>
+          <div class="ct-section">Reading</div>
+          <div class="ct-title">Reading 5 · Smoking</div>
+          <div class="ct-num">05 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Passage</div>
+          <a class="fi" href="https://drive.google.com/file/d/1CyRXVrjxt9XuQrKOngMxm01JHmBNpHuJ/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT READING 5 – Smoking</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Answer Key</div>
+          <a class="fi" href="https://drive.google.com/file/d/1eff2P6EZUgkFtqnbP2ROa0k1rznCq0XL/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT READING 5 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 3 · Reading 4 ░░░ -->
+      <div class="fc" id="c3" data-index="3">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--read)"></div>
+          <div class="ct-section">Reading</div>
+          <div class="ct-title">Reading 4 · Saving Sources</div>
+          <div class="ct-num">04 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Passage</div>
+          <a class="fi" href="https://drive.google.com/file/d/1wytI6Jokjjb4AWOwfjKPSkKDvCGOBrfp/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT READING 4 – Saving Sources</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Answer Key</div>
+          <a class="fi" href="https://drive.google.com/file/d/1snkx4U4EUdZcGZk-J1gcj3u5PdfqTSJh/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT READING 4 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 2 · Reading 3 ░░░ -->
+      <div class="fc" id="c2" data-index="2">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--read)"></div>
+          <div class="ct-section">Reading</div>
+          <div class="ct-title">Reading 3 · Nuclear Weapons</div>
+          <div class="ct-num">03 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Passage</div>
+          <a class="fi" href="https://drive.google.com/file/d/1R_PBV93FzDwK0a4fup5p2XIziTm5pskk/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT READING 3 – Nuclear Weapons</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Answer Key</div>
+          <a class="fi" href="https://drive.google.com/file/d/1wFQ3uwp4iyHAGNHHzoSBdy4r0p7udC_a/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT READING 3 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 1 · Reading 2 ░░░ -->
+      <div class="fc" id="c1" data-index="1">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--read)"></div>
+          <div class="ct-section">Reading</div>
+          <div class="ct-title">Reading 2 · Muzak</div>
+          <div class="ct-num">02 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Passage</div>
+          <a class="fi" href="https://drive.google.com/file/d/1T9SBpayaqXOBDtQAAg2mYNu2RwVdf9Qx/view" target="_blank" rel="noopener">
+            <span class="ft ft-rtf">RTF</span>
+            <span class="fi-name">FSMEPT READING 2 – Muzak</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Answer Key</div>
+          <a class="fi" href="https://drive.google.com/file/d/1rYLN6S2k7PCEWbDVUFiNYGebkKqDH9Kl/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT READING 2 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ░░░ CARD 0 · Reading 1 (top of stack — revealed first) ░░░ -->
+      <div class="fc" id="c0" data-index="0">
+        <div class="ct">
+          <div class="ct-dot" style="background:var(--read)"></div>
+          <div class="ct-section">Reading</div>
+          <div class="ct-title">Reading 1 · Mobile Phone Users</div>
+          <div class="ct-num">01 / 12</div>
+        </div>
+        <div class="fl">
+          <div class="fg">Passage</div>
+          <a class="fi" href="https://drive.google.com/file/d/1L2P-AKnwkhzlf-2PErQmDGYkVjY_lIl3/view" target="_blank" rel="noopener">
+            <span class="ft ft-doc">DOC</span>
+            <span class="fi-name">FSMEPT READING 1 – Mobile Phone Users</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+          <div class="fg">Answer Key</div>
+          <a class="fi" href="https://drive.google.com/file/d/1boaLNIgZToo1okVcbyTPyr-xJMV0J6Kj/view" target="_blank" rel="noopener">
+            <span class="ft ft-key">KEY</span>
+            <span class="fi-name">FSMEPT READING 1 – Answer Key</span>
+            <span class="fi-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /co -->
+
+    <!-- progress bar -->
+    <div class="prog-row">
+      <span class="prog-counter" id="cnt">01 / 12</span>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="pb"></div></div>
+      <span class="prog-label" id="plbl">Reading 1</span>
+    </div>
+
+  </div><!-- /sw -->
+</section><!-- /ss -->
+
+
+<footer>
+  &copy; <span id="yr"></span> Prep SASU &nbsp;·&nbsp; FSMEPT Exam Format Study Materials &nbsp;·&nbsp; Appointments
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const sec   = document.getElementById('ss');
+  const cards = Array.from(document.querySelectorAll('.fc'))
+                     .sort((a,b) => +a.dataset.index - +b.dataset.index);
+  const N     = cards.length;  // 12
+  const IZ    = 6;             // incrementZ (reduced for 12 cards)
+  const IY    = 5;             // incrementY (reduced for 12 cards)
+
+  const lerp  = (a,b,t) => a + (b-a)*t;
+  const clamp = (v,lo,hi) => Math.max(lo, Math.min(hi,v));
+  const ut    = (a,b,v) => b===a ? 0 : clamp((v-a)/(b-a), 0, 1);
+
+  const LABELS = [
+    'Reading 1','Reading 2','Reading 3','Reading 4','Reading 5',
+    'Listening 1','Listening 2','Listening 3','Listening 4','Listening 5',
+    'Speaking','Writing'
+  ];
+
+  function scrollP() {
+    const r  = sec.getBoundingClientRect();
+    const vh = window.innerHeight;
+    return clamp((vh/2 - r.top) / (r.height - vh/2), 0, 1);
+  }
+
+  let lastA = 0;
+  const cnt  = document.getElementById('cnt');
+  const pb   = document.getElementById('pb');
+  const plbl = document.getElementById('plbl');
+
+  function update() {
+    const p = scrollP();
+    cards.forEach((card, i) => {
+      const start  = i / (N+1);
+      const end    = (i+1) / (N+1);
+      const rStart = start - 1.5;
+      const rEnd   = end / 1.5;
+      const rot0   = -i + 90;
+
+      const yT  = ut(start, end, p);
+      const rT  = ut(rStart, rEnd, p);
+      const y   = lerp(0, -180, yT);
+      const rot = lerp(rot0, 0, rT);
+      const dx  = lerp(3, 0, rT);
+      const dy  = lerp(3, 10, rT);
+      const bl  = lerp(2, 16, rT);
+      const al  = lerp(0.1, 0.16, rT);
+
+      card.style.top       = `${i * IY}px`;
+      card.style.zIndex    = (N - i) * IZ;
+      card.style.transform = `translateZ(${i*IZ}px) translateY(${y}%) rotate(${rot}deg)`;
+      card.style.filter    = `drop-shadow(${dx}px ${dy}px ${bl}px rgba(0,0,0,${al}))`;
+    });
+
+    // which card is active
+    let a = 0;
+    for (let i=0; i<N; i++) { if (p >= i/(N+1)) a = i; }
+    if (a !== lastA) {
+      const pct = ((a+1)/N*100).toFixed(1);
+      cnt.textContent  = String(a+1).padStart(2,'0') + ' / ' + N;
+      pb.style.width   = ((a+1)/N*100) + '%';
+      plbl.textContent = LABELS[a] || '';
+      lastA = a;
+    }
+  }
+
+  window.addEventListener('scroll', update, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+</script>
+</body>
+</html>

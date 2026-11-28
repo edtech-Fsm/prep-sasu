@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASU Together Mentorship Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF2F8;
+    --navy:#1D4B6E;
+    --navy-deep:#163A56;
+    --red:#E3313A;
+    --sky:#CFE1EF;
+    --sky-deep:#B7D2E6;
+    --white:#FFFFFF;
+    --muted:#5D7A90;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;background:var(--bg);overflow-x:hidden}
+  body{font-family:'Rubik',system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:1400px;margin:0 auto;padding:clamp(20px,3vw,44px) clamp(14px,2.5vw,36px) clamp(32px,4vw,56px)}
+  header{position:relative;display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);margin-bottom:clamp(28px,4vw,56px)}
+  .burst{flex:none;width:clamp(34px,4.5vw,64px);height:auto;color:var(--navy)}
+  .burst.r{transform:scaleX(-1)}
+  .title{transform:rotate(-2.5deg);transform-origin:left center}
+  h1{font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,7vw,6.4rem);line-height:.9;letter-spacing:-.02em;color:var(--navy)}
+  .sub{display:block;font-family:'Gochi Hand',cursive;font-weight:400;color:var(--red);font-size:clamp(1.7rem,4vw,3.6rem);line-height:1;margin-top:.15em;text-transform:none;letter-spacing:0}
+  .swoosh{display:block;width:min(100%,640px);height:auto;margin-top:6px;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .poster-wrap{position:sticky;top:24px;padding-top:14px}
+  .poster{position:relative;display:block;text-decoration:none;background:var(--white);padding:12px;border-radius:4px;box-shadow:10px 12px 0 var(--sky-deep);transform:rotate(-1.5deg);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+  .poster:hover{transform:rotate(0) translateY(-4px);box-shadow:14px 16px 0 var(--sky-deep)}
+  .poster img{display:block;width:100%;height:auto;min-height:280px;object-fit:contain;background:#F6F9FC}
+  .tape{position:absolute;top:-14px;width:110px;height:30px;background:rgba(227,49,58,.82);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+  .tape.l{left:-18px;transform:rotate(-32deg)}
+  .tape.r{right:-18px;transform:rotate(30deg);background:rgba(29,75,110,.82)}
+  .zoom{position:absolute;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(22,58,86,.3);transition:transform .3s,background .3s}
+  .poster:hover .zoom{transform:scale(1.1) rotate(8deg);background:var(--red)}
+  .items{list-style:none;display:flex;flex-direction:column;gap:clamp(18px,2.2vw,28px);padding-top:14px}
+  .item{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2vw,26px);align-items:center;padding:clamp(20px,2.4vw,30px);background:var(--white);border:2px solid var(--navy);border-radius:18px;box-shadow:8px 8px 0 var(--sky-deep);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .item:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--sky-deep)}
+  .num{display:grid;place-items:center;width:clamp(58px,6vw,78px);aspect-ratio:1;border-radius:50%;background:var(--sky);font-weight:900;font-size:clamp(1.7rem,2.8vw,2.3rem);color:var(--red);line-height:1;transform:rotate(-6deg);transition:transform .35s}
+  .item:hover .num{transform:rotate(4deg) scale(1.05)}
+  .item h2{font-weight:800;font-size:clamp(1.3rem,2.1vw,1.8rem);letter-spacing:-.01em;line-height:1.1;color:var(--navy)}
+  .item h2 .en{font-family:'Gochi Hand',cursive;font-weight:400;color:var(--red);font-size:1.12em;margin-left:.3em}
+  .item h2 .sep{color:var(--sky-deep);font-weight:500;margin-left:.25em}
+  .tag{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 16px;border-radius:999px;font-family:'Rubik',sans-serif;font-size:.82rem;font-weight:600;text-decoration:none;border:2px solid var(--navy);color:var(--navy);background:var(--white);transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .btn svg{width:13px;height:13px;flex:none;transition:transform .25s}
+  .btn:hover{background:var(--navy);color:#fff}
+  .btn:hover svg{transform:translate(2px,-2px)}
+  .btn.solid{background:var(--navy);color:#fff}
+  .btn.solid:hover{background:var(--red);border-color:var(--red)}
+  .btn:focus-visible,.poster:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .item.apply{background:var(--navy);border-color:var(--navy);color:#fff;overflow:hidden;box-shadow:8px 8px 0 var(--red)}
+  .item.apply:hover{box-shadow:11px 11px 0 var(--red)}
+  .item.apply h2{color:#fff}
+  .item.apply h2 .en{color:#FFB3B6}
+  .item.apply h2 .sep{color:rgba(255,255,255,.35)}
+  .item.apply .tag{color:rgba(255,255,255,.7)}
+  .item.apply .num{background:var(--red);color:#fff}
+  .item.apply .btn{background:var(--red);border-color:var(--red);color:#fff;font-size:.88rem;padding:10px 16px 10px 18px}
+  .item.apply .btn:hover{background:#fff;border-color:#fff;color:var(--red)}
+  .item.apply .wave{position:absolute;right:-10px;bottom:-10px;width:180px;height:auto;opacity:.18;pointer-events:none;color:#fff}
+  .rise{opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}
+  @keyframes rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1}}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr}
+    .poster-wrap{position:relative;top:0;max-width:540px;margin:0 auto;width:100%}
+    .burst{display:none}
+  }
+  @media (max-width:480px){
+    .item{grid-template-columns:1fr;gap:10px}
+    .btn{flex:1 1 auto;justify-content:center}
+    .poster{box-shadow:6px 8px 0 var(--sky-deep)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="rise">
+    <svg class="burst" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M50 12 36 24M54 32H38M48 52 35 41"/></svg>
+    <div class="title">
+      <h1>SASU Together<span class="sub">Mentorship Program</span></h1>
+      <svg class="swoosh" viewBox="0 0 640 24" fill="none" aria-hidden="true"><path d="M4 18C150 10 330 6 636 4" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+    </div>
+    <svg class="burst r" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M50 12 36 24M54 32H38M48 52 35 41"/></svg>
+  </header>
+
+  <main class="grid">
+    <div class="poster-wrap rise d1">
+      <a class="poster" href="https://drive.google.com/file/d/17oIBluCL0yJMXAGt6YQIaiV-uKX-lM-3/view" target="_blank" rel="noopener" aria-label="Open poster in full size">
+        <span class="tape l" aria-hidden="true"></span>
+        <span class="tape r" aria-hidden="true"></span>
+        <img src="../assets/img/together-2.jpg"
+             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://lh3.googleusercontent.com/d/17oIBluCL0yJMXAGt6YQIaiV-uKX-lM-3=w2000';}"
+             alt="SASU Together Mentorship Program poster">
+        <span class="zoom" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <ol class="items">
+      <li class="item rise d2">
+        <span class="num">1</span>
+        <div>
+          <span class="tag">PDF</span>
+          <h2>El Kitabı<span class="sep">/</span><span class="en">Handbook</span></h2>
+          <div class="actions">
+            <a class="btn solid" href="https://drive.google.com/file/d/1Pc3GfXY_MAY3N1pNGDx7ob70hjexVQVF/view" target="_blank" rel="noopener">View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn" href="https://drive.google.com/uc?export=download&id=1Pc3GfXY_MAY3N1pNGDx7ob70hjexVQVF" target="_blank" rel="noopener">Download
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="item rise d3">
+        <span class="num">2</span>
+        <div>
+          <span class="tag">PDF</span>
+          <h2>Taahhütname<span class="sep">/</span><span class="en">Agreement</span></h2>
+          <div class="actions">
+            <a class="btn solid" href="https://drive.google.com/file/d/1R_ZDe6v0DW1FifeV94EJB4sQmTFMMOFE/view" target="_blank" rel="noopener">View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn" href="https://drive.google.com/uc?export=download&id=1R_ZDe6v0DW1FifeV94EJB4sQmTFMMOFE" target="_blank" rel="noopener">Download
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="item apply rise d4">
+        <span class="num">3</span>
+        <div>
+          <span class="tag">Google Form</span>
+          <h2>Başvuru Formu<span class="sep">/</span><span class="en">Application Form</span></h2>
+          <div class="actions">
+            <a class="btn" href="https://forms.gle/sDaZXnHEwXCfXFA46" target="_blank" rel="noopener">SASU TOGETHER Başvuru Formu
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+        <svg class="wave" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M70 14 92 4M76 34h28M70 54l22 12"/><path d="M10 30v20l40 14V16Z" stroke-linejoin="round"/></svg>
+      </li>
+    </ol>
+  </main>
+</div>
+</body>
+</html>
