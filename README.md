@@ -41,4 +41,4 @@ Then open http://localhost:8080.
 
 ## History
 
-The original Google Sites version (copied on 28 November 2026) is kept in the root of this repository and under the git tag `google-sites-copy`.
+The original Google Sites version (copied on 28 November 2026) is kept in the root of this repository (`index.html`, `embed/`, `assets/`) and in the first commit on `main`.
