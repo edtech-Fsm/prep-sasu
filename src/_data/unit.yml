@@ -57,7 +57,7 @@ appointmentRules:
   - Appointments are 20 minutes. Choose the skill you need help with when you book.
   - If all appointments are fully booked, check this page regularly for new availability.
   - Choose the topic and time for which you truly need academic support.
-  - These sessions count towards your absence limit. You will be marked absent in the system for the class taking place during that time.
+  - If you attend your session, you are marked present (P) in OBS for the class taking place at that time.
   - Failure to attend a scheduled appointment without a valid excuse will result in no further support being provided within the module.
 
 apps:
